@@ -9,7 +9,7 @@ POOL = [
     {"name": "中概互联", "code": "sh513050", "code6": "513050", "dj": "CSIH30533", "csi": None, "group": "港股中概", "value_trap_cap": 80.0},
     {"name": "恒生科技", "code": "sh513260", "code6": "513260", "dj": "HKHSTECH", "csi": None, "group": "港股中概", "value_trap_cap": 80.0},
     {"name": "纳指100", "code": "sh513100", "code6": "513100", "dj": "NDX", "csi": None, "group": "美股", "value_trap_cap": None},
-    {"name": "港股通互联网", "code": "sz159792", "code6": "159792", "dj": None, "csi": "931637", "group": "港股中概", "value_trap_cap": None},
+    {"name": "港股通互联网", "code": "sz159792", "code6": "159792", "dj": None, "csi": "931637", "group": "港股中概", "value_trap_cap": 80.0},
     {"name": "标普500", "code": "sh513500", "code6": "513500", "dj": "SP500", "csi": None, "group": "美股", "value_trap_cap": None},
     {"name": "沪深300", "code": "sh510300", "code6": "510300", "dj": "SH000300", "csi": None, "group": "A股宽基", "value_trap_cap": None},
     {"name": "中证A500", "code": "sh512050", "code6": "512050", "dj": None, "csi": "000510", "group": "A股宽基", "value_trap_cap": None},
@@ -30,9 +30,9 @@ WEIGHTS = {
     "港股通互联网": (55, 30, 15),
     "红利": (65, 35, 0),
     "科创50": (45, 35, 20),
-    "纳指100": (35, 30, 35),
-    "纳指": (35, 30, 35),
-    "标普500": (35, 30, 35),
+    "纳指100": (50, 15, 35),
+    "纳指": (50, 15, 35),
+    "标普500": (50, 15, 35),
     "黄金": (40, 30, 30),
 }
 

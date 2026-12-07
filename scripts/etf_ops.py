@@ -151,6 +151,8 @@ def src_tencent_week_klines():
     targets = [(p["name"], p["code"], 260) for p in POOL] + [
         ("__sh000300", "sh000300", 120),
         ("__sh000906", "sh000906", 300),
+        ("__usNDX", "usNDX", 300),
+        ("__usINX", "usINX", 300),
     ]
     out = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
@@ -159,9 +161,35 @@ def src_tencent_week_klines():
             kl = fut.result()
             if kl:
                 out[nm] = kl
-    if len(out) < 10:
+    if len(out) < 12:
         raise RuntimeError(f"Tencent week klines incomplete: {len(out)}")
     return out
+
+
+def calc_multi_window_pos(kl):
+    """Multi-window weekly position score: 1Y(52w)*25% + 2Y(104w)*35% + 5Y(260w)*40%."""
+    if not kl or len(kl) < 30:
+        return None, None
+    windows = [(52, 0.25), (104, 0.35), (260, 0.40)]
+    weighted_sum = 0.0
+    weight_total = 0.0
+    for win, w in windows:
+        if len(kl) < int(win * 0.8):
+            continue
+        seg = kl[-win:] if len(kl) > win else kl
+        cur = seg[-1]["c"]
+        hi = max(x["hi"] for x in seg)
+        lo = min(x["lo"] for x in seg)
+        sc = 50.0 if hi <= lo else clamp((hi - cur) / (hi - lo) * 100.0)
+        weighted_sum += sc * w
+        weight_total += w
+    if weight_total <= 0:
+        return None, None
+    w52 = kl[-52:] if len(kl) >= 52 else kl
+    lo52 = min(x["lo"] for x in w52)
+    cur_c = kl[-1]["c"]
+    low_dist = f"{max(0.0, (cur_c / lo52 - 1.0) * 100.0):.2f}" if lo52 > 0 else "-"
+    return r1(weighted_sum / weight_total), low_dist
 
 
 def _analyze_us_index(code):
@@ -675,6 +703,7 @@ def compute_scores_and_record(today_str, now_bjt, sources, existing_records, hol
 
     # 2. Score all 10 ETFs strictly according to config.WEIGHTS & config.BANDS
     detail_rows = []
+    val_caps = {}
     for p in POOL:
         nm = p["name"]
         code = p["code"]
@@ -683,9 +712,15 @@ def compute_scores_and_record(today_str, now_bjt, sources, existing_records, hol
 
         # Valuation component
         ev = eva_map.get(nm) or {}
+        capped_80 = False
         if nm == "黄金":
             eva_sc = gold_sc
             pe_col = f"AISC {gold_ratio:.2f}x" if gold_ratio is not None else "-"
+        elif nm in ("纳指100", "标普500"):
+            # US equities: pure real-time PE percentile (100 - PE%, cap 92); never mix CAPE/PB
+            pep = ev.get("pe_pct")
+            eva_sc = r1(clamp(min(100.0 - pep, 92.0))) if pep is not None else None
+            pe_col = f"{pep:.2f}%" if pep is not None else "-"
         else:
             pep = ev.get("pe_pct")
             pbp = ev.get("pb_pct")
@@ -698,18 +733,29 @@ def compute_scores_and_record(today_str, now_bjt, sources, existing_records, hol
             else:
                 mix = None
             if mix is not None:
-                v_sc = min(100.0 - mix, 92.0)
-                if p.get("value_trap_cap"):
-                    v_sc = min(v_sc, p["value_trap_cap"])
+                v_raw = min(100.0 - mix, 92.0)
+                cap = p.get("value_trap_cap")
+                if cap and v_raw > cap:
+                    v_sc = cap
+                    capped_80 = True
+                else:
+                    v_sc = v_raw
                 eva_sc = r1(clamp(v_sc))
             else:
                 eva_sc = None
             pe_col = f"{pep:.2f}%" if pep is not None else "-"
+            if capped_80:
+                pe_col += "·封顶80"
+                val_caps[nm] = {"raw": r1(clamp(v_raw)), "cap": cap}
 
-        # Position component (250d range position; lower price in 250d range = higher score)
+        # Position component
+        # US equities use native index (usNDX / usINX) 300-week qfq multi-window (1Y*25% + 2Y*35% + 5Y*40%)
         pos_sc = None
         low_dist = "-"
-        if len(kl) >= 20 and px is not None:
+        if nm in ("纳指100", "标普500"):
+            idx_wk = wk_kl.get("__usNDX" if nm == "纳指100" else "__usINX") or []
+            pos_sc, low_dist = calc_multi_window_pos(idx_wk)
+        elif len(kl) >= 20 and px is not None:
             w250 = kl[-250:]
             hi250 = max(x["hi"] for x in w250)
             lo250 = min(x["lo"] for x in w250)
@@ -721,30 +767,31 @@ def compute_scores_and_record(today_str, now_bjt, sources, existing_records, hol
                 low_dist = f"{max(0.0, (px / lo250 - 1.0) * 100.0):.2f}"
 
         # Emotion component
+        # 纳指100: 50% VIX + 50% VXN; 标普500: pure VIX; 红利: weight 0 -> None ('-')
         emo_sc = None
-        if nm in ("纳指100", "标普500"):
+        if nm == "纳指100":
             if vix is not None:
                 v_base = clamp((vix - 10.0) / 25.0 * 80.0 + 15.0)
-                if nm == "纳指100" and vxn is not None:
+                if vxn is not None:
                     vx_base = clamp((vxn - 14.0) / 26.0 * 80.0 + 15.0)
                     emo_sc = r1(v_base * 0.5 + vx_base * 0.5)
                 else:
                     emo_sc = r1(v_base)
+        elif nm == "标普500":
+            if vix is not None:
+                emo_sc = r1(clamp((vix - 10.0) / 25.0 * 80.0 + 15.0))
         elif nm == "黄金":
             parts = []
             if real_rate is not None:
-                # Higher real yield -> headwind -> lower score
                 parts.append(clamp((3.5 - real_rate) / 3.0 * 80.0 + 10.0))
             if cot_pct is not None:
-                # Higher crowding -> lower score
                 parts.append(clamp(100.0 - cot_pct))
             if parts:
                 emo_sc = r1(sum(parts) / len(parts))
         elif nm == "红利":
-            # Weight of emotion for 红利 is 0, provide reference neutral value
-            emo_sc = 40.0
+            # Weight = 0: strictly return None so UI displays '— 权0'
+            emo_sc = None
         else:
-            # A-share / HK emotion: blend recent 60d drawdown + valuation temperature
             if len(kl) >= 20 and px is not None:
                 w60 = kl[-60:]
                 hi60 = max(x["hi"] for x in w60)
@@ -923,10 +970,33 @@ def compute_scores_and_record(today_str, now_bjt, sources, existing_records, hol
         kp_text, kp_name = build_daily_knowledge(today_str, existing_records, snap)
 
     # 8. Backend extra JSON for frontend direct use & fallback
+    def _us_sm(idx_obj, code6, nm):
+        prem_v = (qdii_prems.get(code6) or {}).get("prem")
+        pe_v = (eva_map.get(nm) or {}).get("pe_pct")
+        if prem_v is not None and prem_v >= US_PREM_BAN:
+            return {"state": "ban", "label": "溢价禁买", "prem": prem_v}
+        reasons = []
+        if prem_v is not None and prem_v >= US_PREM_WATCH:
+            reasons.append(f"溢价{prem_v:+.2f}%")
+        if idx_obj and idx_obj.get("dd") is not None and abs(idx_obj["dd"]) < US_HIGH_DD:
+            reasons.append(f"距52周高{idx_obj['dd']:.1f}%")
+        if idx_obj and idx_obj.get("maDev") is not None and idx_obj["maDev"] > US_HOT_MA:
+            reasons.append(f"偏离200日线+{idx_obj['maDev']:.1f}%")
+        if pe_v is not None and pe_v > US_PE_PCT:
+            reasons.append(f"PE分位{pe_v:.1f}%")
+        if reasons:
+            return {"state": "watch", "label": "观察", "reasons": reasons, "prem": prem_v}
+        return {"state": "ok", "label": "可买", "reasons": [], "prem": prem_v}
+
     extra_json = {
         "updatedAt": now_bjt.strftime("%Y-%m-%d %H:%M"),
+        "valCaps": val_caps,
         "usNDX": us_ndx,
         "usINX": us_inx,
+        "usState": {
+            "纳指100": _us_sm(us_ndx, "513100", "纳指100"),
+            "标普500": _us_sm(us_inx, "513500", "标普500"),
+        },
         "usThresholds": {
             "highDD": US_HIGH_DD,
             "hotMA": US_HOT_MA,

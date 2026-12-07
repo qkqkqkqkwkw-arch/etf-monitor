@@ -156,13 +156,14 @@ def load_json_records(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Strict self-check for ETF scores.")
+    parser.add_argument("action", nargs="?", default="check", choices=["check", "fix"], help="check (default) or fix")
     parser.add_argument("--file", default="data/daily.json", help="Path to daily.json")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero on any inconsistency")
-    parser.add_argument("--fix", action="store_true", help="Repair inconsistencies in-place before checking")
+    parser.add_argument("--fix", dest="fix_flag", action="store_true", help="Repair inconsistencies in-place before checking")
     args = parser.parse_args()
 
     payload, records, _ = load_json_records(args.file)
-    if args.fix:
+    if args.action == "fix" or args.fix_flag:
         n_fix = repair_records(records)
         with open(args.file, "w", encoding="utf-8") as fh:
             json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
