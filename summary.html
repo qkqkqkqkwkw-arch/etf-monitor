@@ -643,9 +643,12 @@ function render(rows){
   if(wm) window_=wm[1]+'–'+wm[2]+' 日窗口';
   else { wm=(adv+' '+mst).match(/(\d{1,2})\s*日起才?进?买入窗口/); if(wm) window_=wm[1]+' 日起开窗'; }
 
-  /* 闸门①利率 */
+  /* 闸门①利率（优先按 10Y 数值与首段结论判定，避免误命中图例中的「≤5.0%买满」） */
   var rateTxt=String(r['利率闸门']||'');
-  var rateState=/可买满|买满/.test(rateTxt)?'ok':(/减半/.test(rateTxt)?'wt':(/停手|停止|禁买/.test(rateTxt)?'no':'na'));
+  var rateHead=rateTxt.split(/[｜|]/)[0]||'';
+  var rateState=(y10!=null)
+    ? (y10>5.5?'no':(y10>5.0?'wt':'ok'))
+    : (/停手|停止|禁买/.test(rateHead)?'no':(/减半/.test(rateHead)?'wt':(/可买满|买满/.test(rateHead)?'ok':'na')));
   var rateWord=rateState==='ok'?'买满':(rateState==='wt'?'减半':(rateState==='no'?'停手':'—'));
 
   /* ── 头部 ── */
