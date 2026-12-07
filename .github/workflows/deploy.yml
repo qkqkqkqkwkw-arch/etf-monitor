@@ -1,0 +1,54 @@
+name: Deploy ETF Monitor to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+  schedule:
+    # Beijing 00:25, 00:50, 06:15 daily (UTC 16:25, 16:50, 22:15)
+    - cron: "25 16 * * *"
+    - cron: "50 16 * * *"
+    - cron: "15 22 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Assemble site and sync data
+        run: |
+          mkdir -p _site/data
+          cp index.html summary.html db-shim.js _site/
+          touch _site/.nojekyll
+          python3 scripts/sync_data.py --out _site/data
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
