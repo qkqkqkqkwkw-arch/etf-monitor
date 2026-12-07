@@ -19,7 +19,11 @@
     font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
   .wrap{max-width:720px;margin:0 auto;padding:0 20px 90px}
 
-  header{padding:30px 0 18px;border-bottom:1px solid var(--line2)}
+  header{padding:24px 0 18px;border-bottom:1px solid var(--line2)}
+  .back-nav{margin-bottom:12px}
+  .back-nav a{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);text-decoration:none;
+    padding:4px 10px;border:1px solid var(--line2);border-radius:999px;transition:all .15s}
+  .back-nav a:hover{color:var(--ink);border-color:var(--gold)}
   .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--gold);margin-bottom:14px}
   h1{font-family:var(--serif);font-size:34px;line-height:1.25;font-weight:600;margin:0 0 8px}
   .dek{font-size:14px;color:var(--ink2);margin:0}
@@ -53,8 +57,8 @@
   .gtr td{padding:9px 8px 9px 0} .gtr .nm{width:22%;font-size:12.5px;color:var(--ink2)}
 
   .bar{height:4px;position:relative;background:var(--band);border-radius:2px;overflow:hidden}
-  .bar::after{content:"";position:absolute;left:60%;top:-3px;bottom:-3px;width:1px;
-    background:rgba(192,57,43,.55)}
+  .bar::after{content:"";position:absolute;left:78%;top:-3px;bottom:-3px;width:1px;
+    background:rgba(192,57,43,.65)}
   .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);opacity:.40;border-radius:2px}
 
   .pill{font-family:var(--mono);font-size:10px;letter-spacing:.06em;white-space:nowrap}
@@ -295,6 +299,7 @@
 <div data-page-node-id="ZmUkEYrkY0bw7cBuxpu3fL" class="wrap">
 
 <header data-page-node-id="kPEjq7olg2bfswxZ9QFmpo">
+  <div class="back-nav"><a href="./index.html">← 返回监控台</a></div>
   <div data-page-node-id="NtqUsEK2OiuXanAjlgSKLE" class="kicker" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="kick"><!--pnid:PeOZodkwT9LykiNwSH7dJC-->读取中…</div>
   <h1 data-page-node-id="wSVeuU1l7bKe1iFm1FZvOR" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="h1"><!--pnid:E62k083ZtpNlaITSmnFn61-->正在连数据库</h1>
   <p data-page-node-id="0rdJEvmQ6uiP51E3ud4g4j" class="dek" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="dek"><!--pnid:Qb2ZWnJ8ghm5O3n7LA0Lnh-->—</p>
@@ -351,7 +356,7 @@
 <details data-page-node-id="fmznqcMWAz93ctPecdGH4T" id="dAdv"><summary data-page-node-id="cLCsO6uKd10Q7JvS0nwqq0"><!--pnid:oduAfOJBVffUQBOL0p4iBJ-->当日判定原文</summary><div data-page-node-id="3allaZcMmOZc7PE7raTsnO" class="rawtxt" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="advraw"><!--pnid:YE6t2cUWyIYqltQebMYgkT-->—</div></details>
 
 <p data-page-node-id="z0io05H1EaTlThTdkY7k8K" class="note"><!--pnid:L3QQAbCgqMTg6SvGJHVUt7-->
-  数据源 <b data-page-node-id="h8Z9PCkJp7vG8Lv1ZZvXMC" style="color:var(--ink2)"><!--pnid:7J44iQH03ohH0h4jnAzxJ9-->资料库 · ETF每日指标表</b><!--pnid:DuE360okwQqt1AiNM3e3lz--> · 每日 00:10 由定时任务写入，本页每次打开实时读取<br data-page-node-id="1hLaHZ1IAh1fjyKrS0MXu2"><!--pnid:oTWx4GK8yhNR8NAYbDIA6L-->
+  数据源 <b data-page-node-id="h8Z9PCkJp7vG8Lv1ZZvXMC" style="color:var(--ink2)"><!--pnid:7J44iQH03ohH0h4jnAzxJ9-->17 路公开市场源 + 免费财经 RSS</b><!--pnid:DuE360okwQqt1AiNM3e3lz--> · 交易日北京时间 16:15 / 06:30 由 GitHub Actions 自动同步并经严格评分自检发布<br data-page-node-id="1hLaHZ1IAh1fjyKrS0MXu2"><!--pnid:oTWx4GK8yhNR8NAYbDIA6L-->
   同日多条记录按字段完整度合并；当日核心字段缺失时自动回溯到最近一条完整记录并标注<br data-page-node-id="L6ANVNMgrZQywyijA6DOl0"><!--pnid:Rwpinapg2oUtYofbh8iLmu-->
   不构成投资建议
 </p>
@@ -433,10 +438,16 @@ function parseScore(str){
   var out=[];
   String(str||'').split('｜').forEach(function(seg){
     seg=seg.trim(); if(!seg) return;
-    var m=seg.match(/^(\S+?)\s+([\d.]+)\s+(.*)$/);
-    if(m) out.push({name:m[1],score:parseFloat(m[2]),grade:m[3].trim()});
+    var m=seg.match(/^(\S+?)\s+([\d.]+|—|-)\s+(.*)$/);
+    if(m){
+      var sc=parseFloat(m[2]);
+      out.push({name:m[1],score:isFinite(sc)?sc:null,grade:m[3].trim()});
+    }
   });
-  out.sort(function(a,b){ return b.score-a.score; });
+  out.sort(function(a,b){
+    var av=(a.score==null?-1:a.score), bv=(b.score==null?-1:b.score);
+    return bv-av;
+  });
   return out;
 }
 function parseDetail(str){
@@ -591,13 +602,14 @@ function priceNameOf(code){
   return code;
 }
 var CODE_OF={'恒生科技':'513260','沪深300':'510300','中概互联':'513050',
-  '港股通互联网':'159792','中证A500':'512050','纳指100':'513100','标普500':'513500'};
+  '港股通互联网':'159792','中证A500':'512050','纳指100':'513100','标普500':'513500',
+  '科创50':'588000','红利':'515180','黄金':'518850'};
 
 function render(rows){
   if(!rows||!rows.length){
-    $('kick').textContent='数据库暂无记录';
+    $('kick').textContent='暂无数据记录';
     $('h1').textContent='没有取到数据';
-    $('dek').textContent='等每日 00:10 任务写入后刷新。';
+    $('dek').textContent='等待 GitHub Actions 自动同步后刷新。';
     return;
   }
   var byDay=mergeByDate(rows);
@@ -670,7 +682,10 @@ function render(rows){
       : '<div><b class="c-x">—</b><span>无逐只判定</span></div>');
 
   /* ── 评分排行 ── */
-  $('sub1').textContent='竖线 = 60 分门槛 · 分数只说明估值，能不能买看闸门';
+  var _extra={};
+  try{ if(r['后端补充JSON']) _extra=JSON.parse(r['后端补充JSON']); }catch(e){}
+  var _goldRatio=(_extra.gold && isFinite(_extra.gold.ratio)) ? Number(_extra.gold.ratio) : nz(r['金价AISC倍数']);
+  $('sub1').textContent='竖线 = 78 分良好买点线（档位 85/78/55/45）· 分数只说明估值，能不能买看闸门';
   var st={
     ok:['可买','p-g'],no:['闸门','p-r'],wt:['观察','p-y'],na:['未判','p-x']
   };
@@ -681,11 +696,21 @@ function render(rows){
     var s2=v?stateOf(v.seg):{k:'na',t:'—'};
     var lbl=[s2.t,({ok:'p-g',no:'p-r',wt:'p-y',na:'p-x'})[s2.k]||'p-x'];
     var e=evOf(evs,s.name);
-    var note=e?('PE '+e.pe.toFixed(2)+' · 分位 '+e.pePct.toFixed(1)+'%'):(esc(s.grade)+'<span style="color:#C08A1E"> · 估值未写入</span>');
+    var note;
+    if(s.name==='黄金'){
+      note=_goldRatio!=null ? ('金价/AISC '+_goldRatio.toFixed(3)+'x · 成本锚') : (esc(s.grade)+' · 成本锚估值');
+    }else if(e){
+      note='PE '+e.pe.toFixed(2)+' · 分位 '+e.pePct.toFixed(1)+'%';
+    }else{
+      note=esc(s.grade)+'<span style="color:#C08A1E"> · 估值未写入</span>';
+    }
+    var hasSc=(s.score!=null && isFinite(s.score));
+    var barW=hasSc?Math.max(1,s.score).toFixed(1):'0';
+    var scDisp=hasSc?s.score.toFixed(1):'—';
     sh+='<tr><td class="rk">'+(idx+1)+'</td>'+
       '<td class="nm">'+esc(s.name)+'<div class="nt">'+note+'</div></td>'+
-      '<td class="br"><div class="bar"><i style="width:'+Math.max(1,s.score).toFixed(1)+'%"></i></div></td>'+
-      '<td class="sc" title="'+esc(s.grade)+'">'+s.score.toFixed(1)+'</td>'+
+      '<td class="br"><div class="bar"><i style="width:'+barW+'%"></i></div></td>'+
+      '<td class="sc" title="'+esc(s.grade)+'">'+scDisp+'</td>'+
       '<td class="st"><span class="pill '+lbl[1]+'">'+lbl[0]+'</span></td></tr>';
   });
   $('scoretb').innerHTML=sh||'<tr><td colspan="5" class="tiny">无评分数据</td></tr>';
@@ -697,13 +722,16 @@ function render(rows){
   var thM=adv.match(/⑤\s*([\d,]{3,6})/);
   var threshold=thM?('¥'+thM[1]+'/只'):'¥1,000/只';
   var _um=adv.match(/解锁\s*(\d)\s*\/\s*3/);
-  var unlock=_um?_um[1]:(/解锁未达成/.test(adv)?'0':null);
+  var unlock=(_extra.hs300Unlock && _extra.hs300Unlock.cnt!=null)
+    ? String(_extra.hs300Unlock.cnt)
+    : (_um?_um[1]:(/解锁未达成/.test(adv)?'0':null));
+  var unlockNum=(unlock!=null)?parseInt(unlock,10):null;
   var items=[
     {k:rateState,t:'① 利率',v:rateWord,e:y10?('10Y '+y10.toFixed(2)+'%'):''},
     {k:'na',t:'② 估值',v:(evLo!=null?(evLo.toFixed(1)+'%–'+evHi.toFixed(1)+'%'):'未写入'),
       e:'池内 PE 分位区间，逐只见下表'},
-    {k:(banN?'no':'ok'),t:'③ 折溢价',v:(banN?banN+' 只禁买':'全部通过'),e:'溢价 >5% 不下单'},
-    {k:(unlock!=null?'no':'na'),t:'④ 沪深300',v:(unlock!=null?('解锁 '+unlock+'/3'):'未写入'),e:'三条件须同时满足'},
+    {k:(banN?'no':'ok'),t:'③ 折溢价',v:(banN?banN+' 只禁买':'全部通过'),e:'溢价 ≥5% 不下单'},
+    {k:(unlockNum!=null?(unlockNum>=1?'ok':'no'):'na'),t:'④ 沪深300',v:(unlock!=null?('解锁 '+unlock+'/3'):'未写入'),e:'三选一（满足 ≥1 项解锁）'},
     {k:'ok',t:'⑤ 起买门槛',v:threshold,e:'低于门槛不拆单'},
     {k:(/观察期/.test(mst+adv)?'wt':(/兜底/.test(adv)?'no':'na')),t:'⑥ 月度时机',
       v:(/观察期/.test(mst+adv)?'观察期':(/兜底/.test(adv)?'月末兜底':'窗口内')),
@@ -818,8 +846,8 @@ function boot(){
   if(d&&d.query){ db=d; pull(null,[],0); return; }
   if(tries++<24){ setTimeout(boot,250); return; }
   $('kick').textContent='离线';
-  $('h1').textContent='需在资料库中打开';
-  $('dek').textContent='本页数据来自资料库数据表，直接双击 HTML 文件读不到数据。';
+  $('h1').textContent='数据未就绪';
+  $('dek').textContent='请通过 GitHub Pages 网址访问，或检查 data/daily.json 同步状态。';
   $('kpi').innerHTML='<div><b class="c-x">—</b><span>无连接</span></div>';
 }
 boot();
