@@ -442,13 +442,26 @@ def src_sina_macro():
 
 
 def src_shiller_cape():
-    html_txt = http_get("https://www.multpl.com/shiller-pe", timeout=15)
-    m = re.search(r"Current Shiller PE Ratio[^0-9]*([0-9]+(?:\.[0-9]+)?)", html_txt, re.IGNORECASE | re.DOTALL)
-    if not m:
-        m = re.search(r'<div[^>]*id="current"[^>]*>[\s\S]*?([0-9]{2}\.[0-9]{1,2})', html_txt, re.IGNORECASE)
-    if not m:
-        raise RuntimeError("CAPE parse failed")
-    return {"cape": round(float(m.group(1)), 2), "source": "multpl.com"}
+    try:
+        html_txt = http_get("https://www.multpl.com/shiller-pe", timeout=12)
+        m = re.search(r"Current Shiller PE Ratio[^0-9]*([0-9]+(?:\.[0-9]+)?)", html_txt, re.IGNORECASE | re.DOTALL)
+        if not m:
+            m = re.search(r'<div[^>]*id="current"[^>]*>[\s\S]*?([0-9]{2}\.[0-9]{1,2})', html_txt, re.IGNORECASE)
+        if m:
+            return {"cape": round(float(m.group(1)), 2), "source": "multpl.com"}
+    except Exception:
+        pass
+    # Fallback: official Yale/Shiller dataset CSV mirrored on GitHub
+    csv_txt = http_get("https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv", timeout=15)
+    reader = csv.DictReader(io.StringIO(csv_txt))
+    latest = None
+    for row in reader:
+        v = fnum(row.get("PE10"))
+        if v is not None and v > 0:
+            latest = (row.get("Date", ""), v)
+    if not latest:
+        raise RuntimeError("Shiller CAPE unavailable")
+    return {"cape": round(latest[1], 2), "date": latest[0], "source": "shiller-csv"}
 
 
 def src_cftc_gold_cot():
