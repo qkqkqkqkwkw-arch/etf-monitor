@@ -5,9 +5,13 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    # Mon-Fri Beijing 16:15 (A/HK close, UTC 08:15) and 06:30 (US close, UTC 22:30 Mon-Fri -> Tue-Sat BJT)
-    - cron: "15 8 * * 1-5"
+    # Mon-Fri 6x daily Beijing time: 06:30 / 09:45 / 11:45 / 15:20 / 16:25 / 22:30
     - cron: "30 22 * * 1-5"
+    - cron: "45 1 * * 1-5"
+    - cron: "45 3 * * 1-5"
+    - cron: "20 7 * * 1-5"
+    - cron: "25 8 * * 1-5"
+    - cron: "30 14 * * 1-5"
 
 permissions:
   contents: write
@@ -46,14 +50,15 @@ jobs:
 
       - name: Strict score self-check gate
         run: |
-          python3 scripts/score_selfcheck.py --strict --file data/daily.json
+          python3 scripts/score_selfcheck.py check --strict --file data/daily.json
 
-      - name: Verify frontend JS syntax
+      - name: Verify frontend JS & JSON syntax
         run: |
           node --check db-shim.js
           python3 - <<'PY'
-          import re, subprocess, tempfile
-          for name in ("index.html", "summary.html"):
+          import json, re, subprocess, tempfile
+          json.load(open("manifest.json", encoding="utf-8"))
+          for name in ("index.html", "dashboard.html", "summary.html"):
               html = open(name, encoding="utf-8").read()
               blocks = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>', html, re.I)
               with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
@@ -77,8 +82,9 @@ jobs:
 
       - name: Assemble GitHub Pages artifact
         run: |
-          mkdir -p _site/data
-          cp index.html summary.html db-shim.js _site/
+          mkdir -p _site/data _site/icons
+          cp index.html dashboard.html summary.html db-shim.js manifest.json _site/
+          cp -r icons/. _site/icons/
           cp data/daily.json data/daily-30.json data/cot.json data/meta.json _site/data/
           touch _site/.nojekyll
 
