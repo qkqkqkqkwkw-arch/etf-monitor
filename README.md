@@ -1,20 +1,28 @@
-# ETF 投资监控台（GitHub Pages 独立 17 源版）
+# ETF 投资监控台（GitHub Pages 独立 17 源 · 多页 PWA 版）
 
-完全脱离第三方平台的纯静态 + GitHub Actions 自动化 ETF 投资监控系统，涵盖 **ETF 监控台**（`index.html`）与 **ETF 总结页**（`summary.html`）。
+完全脱离第三方平台的纯静态 + GitHub Actions 自动化 ETF 投资监控系统，支持桌面与移动端 PWA 安装。
 
 ## 在线地址
 
-- **ETF 监控台**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/
-- **ETF 总结页（评分榜）**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/summary.html
+- **汇总首页（主入口）**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/
+- **10 只标的实时监控台**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/dashboard.html#quote
+- **每日评分总结榜**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/summary.html
+- **每日财经早报**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/dashboard.html#macro
+- **硬核投资知识点库**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/dashboard.html#know
+- **历史走势与每日记录**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/dashboard.html#hist
+- **评分规则与持仓指南**：https://qkqkqkqkwkw-arch.github.io/etf-monitor/dashboard.html#help
 
-## 核心能力
+## 评分权重唯一真源（`scripts/config.py`）
 
-- **17 路公开免费市场源**（`scripts/etf_ops.py` / 兼容入口 `scripts/sync_data.py`）：腾讯行情与前复权日/周K线、纳指100（`usNDX`）与标普500（`usINX`）独立指数分析、东财基金官方单位净值 `NAV`、蛋卷估值、中证官网 `000510`（中证A500）与 `931637`（港股通互联网）官方估值、东财中美债收益率、美国财政部 TIPS 实际利率、CBOE/Yahoo VIX & VXN、新浪全球宏观与黄金 AISC 成本锚（`1785` 美元/盎司）、Shiller CAPE、CFTC COMEX 黄金 COT（`088691`）。
-- **单一真源与严格评分自检**（`scripts/config.py` + `scripts/score_selfcheck.py --strict`）：落盘前强制核验分组权重、缺分量标 `—`、档位线 `85/78/55/45`，任一不自洽即阻断发布。
-- **免费公开财经 RSS 早报**（`scripts/news_rss.py`）：并发聚合 5 路公开财经 RSS（Google 财经专项/综合、FT 中文网、Investing 中文、CNBC Markets），自动去重分类，滚动保留近 14 天。
-- **每日硬核知识点**（`scripts/knowledge_bank.py`）：完整保留历史 57 期，内置 32 个零重题研究生级金融/经济/行为学概念，交易日自动递增推出并注入当日实时盘面实证。
-- **持仓配置**（`data/holdings.txt`）：直接在 GitHub 网页编辑 `data/holdings.txt` 即可调仓，下次 Actions 自动同步至页面「持仓总览 · 仓位红线」。
+| 分组 | 标的 | 估值 / 位置 / 情绪 | 关键防失真细则 |
+|---|---|---|---|
+| A股宽基 | 沪深300、中证A500 | `55 / 30 / 15` | 中证A500 取中证官网 `000510` 官方 PE |
+| 港股中概 | 中概互联、恒生科技、港股通互联网 | `55 / 30 / 15` | 港股 3 只估值分统一封顶 `80`（防价值陷阱） |
+| 红利 | 红利 | `65 / 35 / 0` | 情绪权 0 返回 `None`，页面显示 `— 权0` |
+| 科创50 | 科创50 | `45 / 35 / 20` | 估值闸门 PE 分位 >70% 仍独立拦停 |
+| 美股 | 纳指100、标普500 | `50 / 15 / 35` | 纯实时 PE 分位 + 原生 `usNDX`/`usINX` 300 周多窗口位置分 + 纳指 VIX/VXN 均值、标普纯 VIX |
+| 黄金 | 黄金 | `40 / 30 / 30` | AISC = `1785` 美元/盎司成本锚 + CFTC COMEX 黄金 COT |
 
-## 自动更新与运维
+## 自动同步计划
 
-`.github/workflows/deploy.yml` 在每个交易日（周一至周五）北京时间 **16:15**（A/港股盘后）与 **06:30**（美股盘后）自动运行：拉取 17 源 + RSS + 知识点 → `--strict` 评分自检 → `node --check` 校验前端语法 → 使用 `GITHUB_TOKEN` 回写 `data/*.json`（防 60 天无提交自动停用定时任务）→ 部署至 GitHub Pages。也可在仓库 **Actions → Deploy ETF Monitor to GitHub Pages → Run workflow** 手动触发立即刷新。
+`.github/workflows/deploy.yml` 在每个交易日（周一至周五）北京时间 **06:30 / 09:45 / 11:45 / 15:20 / 16:25 / 22:30** 共 6 次自动执行：17 路公开源 + 5 路免费财经 RSS + 每日知识点 → `score_selfcheck.py check --strict` → `node --check` 语法检查 → `GITHUB_TOKEN` 自动回写 `data/*.json`（防 60 天停用）→ 部署 GitHub Pages。

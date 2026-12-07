@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html data-page-node-id="MoNBW3yXnqiJf0fO3Xalc5" lang="zh-CN">
-<head data-page-node-id="ZCujj43G0cv4ysowc8lt9s">
+<html lang="zh-CN">
+<head>
 <script src="./db-shim.js"></script>
-<meta data-page-node-id="8m7Lv7KDknJxCSy3imdySd" charset="UTF-8">
-<meta data-page-node-id="c4B6Cw1AcLYOWetEUCoIGN" content="width=device-width,initial-scale=1,maximum-scale=1" name="viewport">
-<title data-page-node-id="LpTM7sIZE4uEs2wceGWrP8" data-pnid-children="nsZzeuimjtX043NZ5aSwmn">ETF 日结</title>
-<style data-page-node-id="idTBIYcLJXrJVxlt77B2At" data-pnid-children="kyKuItjFs0Cj09LiiaeeiQ">
+<meta charset="UTF-8">
+<meta content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" name="viewport">
+<meta name="theme-color" content="#0C0E11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ETF监控">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>ETF 日结</title>
+<style>
   :root{
     --bg:#0C0E11; --line:#1B2027; --line2:#2B323B;
     --ink:#EDF0F4; --ink2:#9AA5B1; --ink3:#5F6B78;
@@ -20,10 +26,19 @@
   .wrap{max-width:720px;margin:0 auto;padding:0 20px 90px}
 
   header{padding:24px 0 18px;border-bottom:1px solid var(--line2)}
-  .back-nav{margin-bottom:12px}
+  .back-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .back-nav .links{display:flex;gap:8px;flex-wrap:wrap}
   .back-nav a{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);text-decoration:none;
     padding:4px 10px;border:1px solid var(--line2);border-radius:999px;transition:all .15s}
   .back-nav a:hover{color:var(--ink);border-color:var(--gold)}
+  .back-nav .stamp{font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+  .mnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--bg);border-top:1px solid var(--line2);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:2px;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+  .mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;
+    color:var(--ink3);text-decoration:none;padding:4px 2px;border-radius:8px}
+  .mnav a .mi{font-size:16px;line-height:1.1}
+  .mnav a.on{color:var(--gold);background:rgba(217,180,85,.12)}
+  @media(max-width:640px){body{padding-bottom:84px}.mnav{display:grid}}
   .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--gold);margin-bottom:14px}
   h1{font-family:var(--serif);font-size:34px;line-height:1.25;font-weight:600;margin:0 0 8px}
   .dek{font-size:14px;color:var(--ink2);margin:0}
@@ -294,75 +309,81 @@
   .xcell.z{color:var(--ink3);font-weight:400}
 </style>
 </head>
-<body data-page-node-id="wsPV73LZqw13gzCw0tvTnX">
-<button data-page-node-id="fhZpGxWdsF1gNpNRdbl9Wx" id="themer" title="切换深浅色"><!--pnid:4RCrLQGkPYrVSaIIYZL6tR-->◐</button>
-<div data-page-node-id="ZmUkEYrkY0bw7cBuxpu3fL" class="wrap">
+<body>
+<button id="themer" title="切换深浅色">◐</button>
+<div class="wrap">
 
-<header data-page-node-id="kPEjq7olg2bfswxZ9QFmpo">
-  <div class="back-nav"><a href="./index.html">← 返回监控台</a></div>
-  <div data-page-node-id="NtqUsEK2OiuXanAjlgSKLE" class="kicker" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="kick"><!--pnid:PeOZodkwT9LykiNwSH7dJC-->读取中…</div>
-  <h1 data-page-node-id="wSVeuU1l7bKe1iFm1FZvOR" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="h1"><!--pnid:E62k083ZtpNlaITSmnFn61-->正在连数据库</h1>
-  <p data-page-node-id="0rdJEvmQ6uiP51E3ud4g4j" class="dek" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="dek"><!--pnid:Qb2ZWnJ8ghm5O3n7LA0Lnh-->—</p>
+<header>
+  <div class="back-nav">
+    <div class="links">
+      <a href="./index.html">← 汇总首页</a>
+      <a href="./dashboard.html#quote">📡 实时监控台</a>
+    </div>
+    <span class="stamp" id="sumStamp">同步：—</span>
+  </div>
+  <div class="kicker" id="kick">读取中…</div>
+  <h1 id="h1">正在连数据库</h1>
+  <p class="dek" id="dek">—</p>
 </header>
 
-<div data-page-node-id="fSCMLQMNaKlbmmFKQxkIOs" class="kpi" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="kpi"></div>
+<div class="kpi" id="kpi"></div>
 
-<h2 data-page-node-id="iwQkn30mOe8JLauZwScmBL"><!--pnid:AV2HZkIisesj3E5mp0GMy9-->走势 · 单只标的 <em data-page-node-id="Bro3oTKCKwzhLoOo9bKQlp"><!--pnid:NFiiNIJH5LABMNlob33XAa-->TREND</em></h2>
-<p data-page-node-id="OWHE6x0aOwuLaRx6ym7lLG" class="sub" id="subt"><!--pnid:UCuQNDE8txlZ2GiGdqDpxY-->点标的切换，再选周期</p>
-<div data-page-node-id="amajixuJxokWl0nyOXLlnr" class="trend" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="trend">
-  <div data-page-node-id="ZkOvHh8jKFbgWVASKhNkPt" class="picks" id="picks"></div>
-  <div data-page-node-id="YEKwA6mzjApx8sXaqvhm2v" class="ctabs" id="ctabs"><button data-page-node-id="dvaQJe05BIXOgkuMZV3hQ8" data-w="1M"><!--pnid:kjnr0WavsoP2TEUQQhk30Z-->1月</button><button data-page-node-id="XhgrVobpT1W3O25LJgNWaC" data-w="3M"><!--pnid:N3glBKrWcd8THuhPH9LJyi-->3月</button><button data-page-node-id="UnttPfca7EDWnFN5hthuj0" data-w="6M"><!--pnid:fC0mR8fYKhQi8KPQ8qz0sC-->6月</button><button data-page-node-id="BA6AAICrWBw9BFSVaZPuCS" class="on" data-w="1Y"><!--pnid:LKhAXiy6rOUdWVcO6tIOSG-->1年</button><span data-page-node-id="XDv4NiXXSd8wCBgAMHE5Xw" class="sp"></span><button data-page-node-id="WiNsKfcli5ZZAUNyUDvQGB" id="cmode" type="button"><!--pnid:JlPKCJYmfWOyUlvWWfxj6Z-->全部</button></div>
-  <div data-page-node-id="ihR4N6DAuxHa3rEcFtdGqi" class="chead" id="chead"></div>
-  <div data-page-node-id="qaS88mzbtCrkoMxuzp798O" class="cplot" id="cplot"><div data-page-node-id="xA0XloU1cpQDXyAnqaPUGV" class="cempty"><!--pnid:CTJmpJR5GxQrRlNuXo6XXe-->读取中…</div></div>
-  <div data-page-node-id="9gqgOrulp0aIrBjWNv9Mgh" class="cfoot" id="cfoot"></div>
+<h2>走势 · 单只标的 <em>TREND</em></h2>
+<p class="sub" id="subt">点标的切换，再选周期</p>
+<div class="trend" id="trend">
+  <div class="picks" id="picks"></div>
+  <div class="ctabs" id="ctabs"><button data-w="1M">1月</button><button data-w="3M">3月</button><button data-w="6M">6月</button><button class="on" data-w="1Y">1年</button><span class="sp"></span><button id="cmode" type="button">全部</button></div>
+  <div class="chead" id="chead"></div>
+  <div class="cplot" id="cplot"><div class="cempty">读取中…</div></div>
+  <div class="cfoot" id="cfoot"></div>
 </div>
 
 
-<h2 data-page-node-id="8iD9Pjjzp4evlVg51uwz99"><!--pnid:5Z5e9LsRzBGYtpzc1KzUHm-->评分排行 <em data-page-node-id="NwKXMfEs4b5tiCXQFi2K0d"><!--pnid:A1USVfexgZdtDezv8dGI2E-->SCORE</em></h2>
-<p data-page-node-id="WYxjFi7h9WhbhVAViuLmZN" class="sub" id="sub1"><!--pnid:UoVapVLiWOUbSO77nGReDF-->—</p>
-<table data-page-node-id="5aEZO2do2KDOs1N38jJxR7" class="scoretable"><tbody data-page-node-id="oExno7JfyE14s7jc29MWLZ" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="scoretb"></tbody></table>
+<h2>评分排行 <em>SCORE</em></h2>
+<p class="sub" id="sub1">—</p>
+<table class="scoretable"><tbody id="scoretb"></tbody></table>
 
-<h2 data-page-node-id="Ffpt0sQRarkmbVu8qbIMMv"><!--pnid:Q7vY6pIWrYte4B5tqTuzaz-->六道闸门 <em data-page-node-id="AuirfGiXA03fSBfzrP5KZ0"><!--pnid:j4ddwIHNxS14jMV6rZBWG5-->GATES</em></h2>
-<p data-page-node-id="KAwzcyaS9JXWIrrlc7p5JK" class="sub" id="sub2"><!--pnid:6dJ2HwBpCgdeqsjpxgn2c5-->—</p>
-<div data-page-node-id="pQ8qeuCrDDhaABsvx0CSiC" class="gates" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="gates"></div>
+<h2>六道闸门 <em>GATES</em></h2>
+<p class="sub" id="sub2">—</p>
+<div class="gates" id="gates"></div>
 
-<h2 data-page-node-id="Vpchf7ZMSEuLW39N9llu17"><!--pnid:SvX5inBTChfte59DUW1NTp-->评分构成 <em data-page-node-id="cNIupaO5KaJfNtXvaXxGKZ"><!--pnid:5d2Y2gqkvq8xnXy7odYXc2-->BREAKDOWN</em></h2>
-<p data-page-node-id="nU0wUpVtfX4T7MOqZyu7Bn" class="sub" id="sub4"><!--pnid:5lCJ1rPZrCpYNXgrdJOcTb-->三因子各 0–100 · 当日缺项留空</p>
-<table data-page-node-id="fOJmjs0fspLyShF6NaHeGl" class="btable">
-<colgroup data-page-node-id="dLLHRpaGcjySJaOh717k5P"><col data-page-node-id="ZTkBcFctSxln8DhiggHfLg" style="width:32%"><col data-page-node-id="zLg0p7UDyKSwMcEOOWY078" style="width:17%"><col data-page-node-id="cjwNb1pYTWi4ZPfV1y8dnD" style="width:17%"><col data-page-node-id="wBhZrx8U7COcHDsNZcIzSI" style="width:17%"><col data-page-node-id="9ujRxp1uo1CvoLJsx8F7Pj" style="width:17%"></colgroup>
-<thead data-page-node-id="BmUCFQ7ZQbeNhWhUuO0Lk5"><tr data-page-node-id="NQfwyfLomzooXRm20ZQ7Wn"><th data-page-node-id="e83dNcCEBS266SH4XNRMZP"><!--pnid:Cd6CAdtIMbNEwQgVAPDFA4-->标的</th><th data-page-node-id="b8CBfyMVzE8VKAPkkRdmx9" style="text-align:right"><!--pnid:gkLLFjPMfarz7RzSBfBcHF-->估值</th><th data-page-node-id="N23YB5fTiDIAXS9FdqASd5" style="text-align:right"><!--pnid:arvaBFWmFlrxs3x0gYe5FF-->位置</th><th data-page-node-id="MAF0lWB6uTYeGNaCP8uGxU" style="text-align:right"><!--pnid:6fJfs6uzab9VqVvnlGep0M-->情绪</th><th data-page-node-id="NyLeUqrHpPzqX4qaFIQUob" style="text-align:right"><!--pnid:WYHn6mLEcWkwbsMhZ3r6rJ-->总分</th></tr></thead>
-<tbody data-page-node-id="zgt7EfqSgtdTQMcMcG2HE2" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="btb"></tbody></table>
+<h2>评分构成 <em>BREAKDOWN</em></h2>
+<p class="sub" id="sub4">三因子各 0–100 · 当日缺项留空</p>
+<table class="btable">
+<colgroup><col style="width:32%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup>
+<thead><tr><th>标的</th><th style="text-align:right">估值</th><th style="text-align:right">位置</th><th style="text-align:right">情绪</th><th style="text-align:right">总分</th></tr></thead>
+<tbody id="btb"></tbody></table>
 
-<h2 data-page-node-id="NGdP3SIb0C0bA1lxqApE80"><!--pnid:fBET9lFIHjERs0NlVJUKIl-->逐只判定 <em data-page-node-id="AdiUvT154e2Ihw9vitjlG2"><!--pnid:7lZIbSI4T6lHzASqMUds7G-->VERDICT</em></h2>
-<p data-page-node-id="TyAEDF2XMaoTiuoFr0uW4j" class="sub"><!--pnid:E7gbfeaQVM3GgRPlejG9j9-->额度取自数据库当日写入 · 灰字为观察期滚存，16 日起才可动用</p>
-<table data-page-node-id="sv2Q3mcHNAnC2fycg0dZTn" class="vtable">
-<colgroup data-page-node-id="zeq17RJgTTaT9adG0gI330"><col data-page-node-id="SeLLfEBOoORzYXLEkg5oPO" style="width:27%"><col data-page-node-id="Sd475oUbYIKdQrM5OWct3v" style="width:14%"><col data-page-node-id="fft7hDTz00o9KSjBZq0uNI" style="width:15%"><col data-page-node-id="e8tG1uTV9VzPLLW2kUTrOh" style="width:24%"><col data-page-node-id="X0RNHnGxTvZjY7eeuNngAV" style="width:20%"></colgroup>
-<thead data-page-node-id="OzauzbG4yxgge1c1Pr9mpp"><tr data-page-node-id="1VQMtLj25WqU7IKG0ikCut"><th data-page-node-id="MxB3Zu15wL2HXN2Zrogu0N"><!--pnid:Kgc9jHkRvuEKVSxHvnw6tf-->标的</th><th data-page-node-id="3HbIMYZKYuiDdwm5B4iZ5Q" style="text-align:right"><!--pnid:XbKqAwaNQhV885pUd2GfQs-->PE分位</th><th data-page-node-id="LT8QKz9LSJczZP3Ihq15Rp" style="text-align:right"><!--pnid:MPzsIQbQISTSdqgY19n6ol-->溢价</th><th data-page-node-id="7Aii4xbJPP2xBucQSBb36W" style="padding-left:10px"><!--pnid:8PSwJiyPaMkn27ijrRHvwl-->判定</th><th data-page-node-id="2FHjt3roNfFJgEWKLU48b5" style="text-align:right"><!--pnid:Kf4hqJIf3BbfDeBvCPy0z7-->额度</th></tr></thead>
-<tbody data-page-node-id="qgfdgXTdb9Ybls5nomQPJp" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="vtb"></tbody></table>
+<h2>逐只判定 <em>VERDICT</em></h2>
+<p class="sub">额度取自数据库当日写入 · 灰字为观察期滚存，16 日起才可动用</p>
+<table class="vtable">
+<colgroup><col style="width:27%"><col style="width:14%"><col style="width:15%"><col style="width:24%"><col style="width:20%"></colgroup>
+<thead><tr><th>标的</th><th style="text-align:right">PE分位</th><th style="text-align:right">溢价</th><th style="padding-left:10px">判定</th><th style="text-align:right">额度</th></tr></thead>
+<tbody id="vtb"></tbody></table>
 
-<h2 data-page-node-id="HBYucyt6VSKIeqHHVN4GOp"><!--pnid:bKeuNzsLanBsFIRhLOx3nC-->市场温度 <em data-page-node-id="tlHUThCVi3qp48SOAVeCjK"><!--pnid:Kq3qjnuocejMv3G4aCbA3a-->TEMPERATURE</em></h2>
-<div data-page-node-id="LShhCWFnmzTRRCmNcInNuN" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="temps"></div>
+<h2>市场温度 <em>TEMPERATURE</em></h2>
+<div id="temps"></div>
 
-<section data-page-node-id="ETf9kjf85oaBnU26GTnSIF" id="secFloor">
-<h2 data-page-node-id="45mEviHQVTf00aBATsI7IN"><!--pnid:SSqL36iYIxwqPYNJ9XJIDa-->观察期基准 <em data-page-node-id="MgaXqR5lp6pqvflKHtTcFQ"><!--pnid:KU3O7NhBc79gaJNk8qeFQF-->FLOOR</em></h2>
-<p data-page-node-id="fPZr2XxG37zN0eZrWX1yJH" class="sub" id="sub3"><!--pnid:VRhb8wvEGiIWKxWuU2Qbor-->—</p>
-<table data-page-node-id="qqcn6ue90aATYvuvPud6z9" class="ftable">
-<colgroup data-page-node-id="gpbMnpbOQvRoujfkKtUxKM"><col data-page-node-id="ZdMFgQPdwzmrtITyEnio7x" style="width:30%"><col data-page-node-id="JFeqWuVNSaD6nlGhhtXwAR" style="width:17%"><col data-page-node-id="d0uddmyCP5V8QxxNG6pMMj" style="width:17%"><col data-page-node-id="sa2zgYfRTOHSb5NsoKhbpC" style="width:17%"><col data-page-node-id="7bsJsuwenDpRMZz6bAoayl" style="width:19%"></colgroup>
-<thead data-page-node-id="2jqKqgYOF8XaxlPO1ufkI1"><tr data-page-node-id="qSdimBO2ugVUW9FFVKyOh4"><th data-page-node-id="r2KJLn080CVYj7cBiThCBj"><!--pnid:Owv8CsRcutsNkyof1vtWot-->标的</th><th data-page-node-id="L8XnEIS4hHK4ewNJuVFTUX" style="text-align:right"><!--pnid:qvjE9g6v4aqsfdOMWHt9Nj-->上半月最低</th><th data-page-node-id="b5Nvm6djAVDDtKssjRyjRx" style="text-align:right"><!--pnid:UZJDYotmSNlegwWZZoGxRJ-->触发价</th><th data-page-node-id="QaeOuf9KCHYuw8YtDQ0bzU" style="text-align:right"><!--pnid:vpdVblPUeDLfw0cqYqaomT-->最新价</th><th data-page-node-id="5lBN6XhjMJog1Va1xDqsfO" style="text-align:right"><!--pnid:XUbreyvyZ1kRVM6RSXlMEV-->距触发</th></tr></thead>
-<tbody data-page-node-id="aLT8sq2G0L2peETOl24K96" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="ftb"></tbody></table>
+<section id="secFloor">
+<h2>观察期基准 <em>FLOOR</em></h2>
+<p class="sub" id="sub3">—</p>
+<table class="ftable">
+<colgroup><col style="width:30%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:19%"></colgroup>
+<thead><tr><th>标的</th><th style="text-align:right">上半月最低</th><th style="text-align:right">触发价</th><th style="text-align:right">最新价</th><th style="text-align:right">距触发</th></tr></thead>
+<tbody id="ftb"></tbody></table>
 </section>
 
-<details data-page-node-id="DTWMh6JT2VDxLxnoyqosvB" id="dMonth"><summary data-page-node-id="b7yBWcCnKzsm48ks49qqGM"><!--pnid:KyiEmjt5OPMSvRlf2vZWAG-->月度状态原文</summary><div data-page-node-id="FtxY53XoJtU8j51ennHL6w" class="rawtxt" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="monthraw"><!--pnid:OAzEjtiEse2TMlbfQWfTtR-->—</div></details>
-<details data-page-node-id="fmznqcMWAz93ctPecdGH4T" id="dAdv"><summary data-page-node-id="cLCsO6uKd10Q7JvS0nwqq0"><!--pnid:oduAfOJBVffUQBOL0p4iBJ-->当日判定原文</summary><div data-page-node-id="3allaZcMmOZc7PE7raTsnO" class="rawtxt" data-sp-bindable="database" data-sp-database-id="6dF7CR0cJll8IDp5tObuzF" id="advraw"><!--pnid:YE6t2cUWyIYqltQebMYgkT-->—</div></details>
+<details id="dMonth"><summary>月度状态原文</summary><div class="rawtxt" id="monthraw">—</div></details>
+<details id="dAdv"><summary>当日判定原文</summary><div class="rawtxt" id="advraw">—</div></details>
 
-<p data-page-node-id="z0io05H1EaTlThTdkY7k8K" class="note"><!--pnid:L3QQAbCgqMTg6SvGJHVUt7-->
-  数据源 <b data-page-node-id="h8Z9PCkJp7vG8Lv1ZZvXMC" style="color:var(--ink2)"><!--pnid:7J44iQH03ohH0h4jnAzxJ9-->17 路公开市场源 + 免费财经 RSS</b><!--pnid:DuE360okwQqt1AiNM3e3lz--> · 交易日北京时间 16:15 / 06:30 由 GitHub Actions 自动同步并经严格评分自检发布<br data-page-node-id="1hLaHZ1IAh1fjyKrS0MXu2"><!--pnid:oTWx4GK8yhNR8NAYbDIA6L-->
-  同日多条记录按字段完整度合并；当日核心字段缺失时自动回溯到最近一条完整记录并标注<br data-page-node-id="L6ANVNMgrZQywyijA6DOl0"><!--pnid:Rwpinapg2oUtYofbh8iLmu-->
+<p class="note">
+  数据源 <b style="color:var(--ink2)">17 路公开市场源 + 免费财经 RSS</b> · 交易日 06:30 / 09:45 / 11:45 / 15:20 / 16:25 / 22:30 自动同步 · <span id="footStamp">—</span><br>
+  同日多条记录按字段完整度合并；当日核心字段缺失时自动回溯到最近一条完整记录并标注<br>
   不构成投资建议
 </p>
 
 </div>
-<script data-page-node-id="9Csjss4etNvAflN9WY8nbM" data-pnid-children="wO0NO1t1K4hQBUfEUO9g0C">
+<script>
 (function(){
 'use strict';
 var DB='6dF7CR0cJll8IDp5tObuzF';
@@ -688,24 +709,47 @@ function render(rows){
   var _extra={};
   try{ if(r['后端补充JSON']) _extra=JSON.parse(r['后端补充JSON']); }catch(e){}
   var _goldRatio=(_extra.gold && isFinite(_extra.gold.ratio)) ? Number(_extra.gold.ratio) : nz(r['金价AISC倍数']);
-  $('sub1').textContent='竖线 = 78 分良好买点线（档位 85/78/55/45）· 分数只说明估值，能不能买看闸门';
-  var st={
-    ok:['可买','p-g'],no:['闸门','p-r'],wt:['观察','p-y'],na:['未判','p-x']
-  };
+  var _detList=parseDetail(r['评分明细']);
+  var _detByName={};
+  _detList.forEach(function(d){ _detByName[d.name]=d; });
+  var _execSet={'恒生科技':1,'沪深300':1,'中概互联':1,'港股通互联网':1};
+  function _actStar(sc){
+    if(sc==null||!isFinite(sc)) return ['—','p-x'];
+    if(sc>=85) return ['可加仓*','p-g'];
+    if(sc>=78) return ['可买*','p-g'];
+    if(sc>=55) return ['持有*','p-x'];
+    if(sc>=45) return ['观察*','p-y'];
+    return ['暂停*','p-r'];
+  }
+  $('sub1').textContent='竖线 = 78 分良好买点线（档位 85/78/55/45）· 评分由高到低 · 非名单带 *';
   var sh='';
   scores.forEach(function(s,idx){
     var code=CODE_OF[s.name]||'';
     var v=code?vd[code]:null;
-    var s2=v?stateOf(v.seg):{k:'na',t:'—'};
-    var lbl=[s2.t,({ok:'p-g',no:'p-r',wt:'p-y',na:'p-x'})[s2.k]||'p-x'];
+    var lbl;
+    if(s.name==='纳指100'||s.name==='标普500'){
+      var usSt=(_extra.usState && _extra.usState[s.name])||null;
+      var pObj=code?prems[code]:null;
+      if((usSt && usSt.state==='ban') || (pObj && pObj.ban)) lbl=['溢价禁买','p-r'];
+      else if(usSt && usSt.state==='watch') lbl=['观察','p-y'];
+      else if(usSt && usSt.state==='ok') lbl=['可买','p-g'];
+      else lbl=_actStar(s.score);
+    }else if(_execSet[s.name] && v){
+      var s2=stateOf(v.seg);
+      lbl=[s2.t,({ok:'p-g',no:'p-r',wt:'p-y',na:'p-x'})[s2.k]||'p-x'];
+    }else{
+      lbl=_actStar(s.score);
+    }
     var e=evOf(evs,s.name);
+    var dObj=_detByName[s.name]||{};
+    var capNote=(/封顶80/.test(String(dObj.pb||'')) || (_extra.valCaps && _extra.valCaps[s.name]))?' · 估值封顶80':'';
     var note;
     if(s.name==='黄金'){
-      note=_goldRatio!=null ? ('金价/AISC '+_goldRatio.toFixed(3)+'x · 成本锚') : (esc(s.grade)+' · 成本锚估值');
+      note=_goldRatio!=null ? ('金价/AISC '+_goldRatio.toFixed(3)+'x · 成本锚') : '—';
     }else if(e){
-      note='PE '+e.pe.toFixed(2)+' · 分位 '+e.pePct.toFixed(1)+'%';
+      note='PE '+e.pe.toFixed(2)+' · 分位 '+e.pePct.toFixed(1)+'%'+capNote;
     }else{
-      note=esc(s.grade)+'<span style="color:#C08A1E"> · 估值未写入</span>';
+      note='—';
     }
     var hasSc=(s.score!=null && isFinite(s.score));
     var barW=hasSc?Math.max(1,s.score).toFixed(1):'0';
@@ -760,7 +804,10 @@ function render(rows){
       return '<td class="hm"><i style="width:'+w.toFixed(0)+'%"></i>'+
         '<span>'+x.toFixed(0)+'</span></td>';
     }
-    bh+='<tr><td class="nm">'+esc(d.name)+'</td>'+cell(v)+cell(p2)+cell(m2)+
+    var emoCell=(d.name==='红利')
+      ? '<td class="hm" style="color:var(--ink3);font-size:10.5px">— 权0</td>'
+      : cell(m2);
+    bh+='<tr><td class="nm">'+esc(d.name)+'</td>'+cell(v)+cell(p2)+emoCell+
       '<td class="tot">'+(isFinite(d.total)?d.total.toFixed(1):'—')+'</td></tr>';
   });
   if(!bh) bh='<tr><td colspan="5" class="tiny">当日未写入评分明细</td></tr>';
@@ -840,6 +887,15 @@ function render(rows){
   $('dAdv').open=!vd||Object.keys(vd).length===0;
 
   window.__T={merged:byDay,pick:P,scores:scores,evs:evs,prems:prems,vd:vd};
+  try{
+    if(SP.meta){
+      SP.meta(false).then(function(m){
+        var st=SP.formatBjtHHMM?SP.formatBjtHHMM(m, r):'';
+        if($('sumStamp') && st) $('sumStamp').textContent='同步 '+st;
+        if($('footStamp') && st) $('footStamp').textContent='同步 '+st;
+      }).catch(function(){});
+    }
+  }catch(e){}
 }
 
 /* db 可能晚于脚本注入：先轮询再判离线，避免把"还没注入"误报成"读不到" */
@@ -1249,5 +1305,12 @@ function renderTrend(byDay){
 
 })();
 </script>
+<nav class="mnav" aria-label="底部主导航">
+  <a href="./index.html"><span class="mi">🏠</span><span>汇总</span></a>
+  <a href="./dashboard.html#quote"><span class="mi">📡</span><span>行情</span></a>
+  <a href="./summary.html" class="on"><span class="mi">📊</span><span>总结榜</span></a>
+  <a href="./dashboard.html#macro"><span class="mi">📰</span><span>早报</span></a>
+  <a href="./dashboard.html#know"><span class="mi">🧠</span><span>知识点</span></a>
+</nav>
 </body>
 </html>
