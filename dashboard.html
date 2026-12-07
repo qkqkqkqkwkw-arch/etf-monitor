@@ -1619,8 +1619,8 @@ function nzPremiumBanner(){
   var tagCol=live?'var(--ok)':'var(--warn2)';
   /* 【2026-10-07 修订】拆成两条：① 溢价警示只列 >5% 的；② 折价类单独绿色提示。
      原实现把 7 只全列进红条，折价的 -0.16% 也出现在「溢价警示」里，语义错误。 */
-  var _hi=NZ_PREMIUM_SNAPSHOT.filter(function(p){ return p.prem>NZ_SM_PREM_BAN; });
-  var _lo=NZ_PREMIUM_SNAPSHOT.filter(function(p){ return p.prem<=0; });
+  var _hi=NZ_PREMIUM_SNAPSHOT.filter(function(p){ return p.prem!=null && p.prem>NZ_SM_PREM_BAN; });
+  var _lo=NZ_PREMIUM_SNAPSHOT.filter(function(p){ return p.prem!=null && p.prem<=0; });
   var _out='';
   if(_hi.length){
     _out+='<div style="background:rgba(232,90,90,.10);border:1px solid rgba(232,90,90,.45);'
@@ -1629,8 +1629,7 @@ function nzPremiumBanner(){
       +'<span style="color:'+tagCol+';font-size:10px">（'+tagTxt+'）</span><br>'
       +_hi.map(function(p){
           return p.code+'=<b style="color:var(--stop)">'+p.prem.toFixed(2)+'%</b>'; }).join(' / ')
-      +'。<b>溢价 &gt;'+NZ_SM_PREM_BAN+'% 买入 = 当天先亏 '+NZ_SM_PREM_BAN+'%+</b>；'
-      +'159501 <b>已被交易所停牌警示</b>（嘉实基金 09-29 公告：<i>"如盲目投资，可能遭受重大损失"</i>）。<br>'
+      +'。<b>溢价 &gt;'+NZ_SM_PREM_BAN+'% 买入 = 当天先亏 '+NZ_SM_PREM_BAN+'%+</b>，高溢价 QDII 存在显著溢价回落风险。<br>'
       +'<b>结论：溢价超限品种 = 禁买，等回到 '+NZ_SM_PREM_WATCH+'% 以内再看。</b>'
       +'<span style="color:var(--ink3)">（溢价 = 场内价 ÷ 基金净值 − 1）</span></div>';
   }
