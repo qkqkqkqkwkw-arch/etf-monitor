@@ -400,7 +400,7 @@ details.fold[open]{content-visibility:visible}
 .hint{display:block;margin-top:7px;font-size:11px;color:var(--ink3);line-height:1.65}
 
 /* v3 */
-:root{--bg:#F7F5F0;--blue:#1F5F99;--card:#FFFFFF;--card2:#FAF8F2;--down:#1B7A4B;--gold:#9C7C12;--ink:#191917;--ink2:#5B5750;--ink3:#8F897E;--line:#E4DFD5;--ok:#1B7A4B;--stop:#C0392B;--up:#C0392B;--warn:#9C7C12}
+:root{--bg:#F7F5F0;--blue:#1F5F99;--card:#FFFFFF;--card2:#FAF8F2;--down:#1B7A4B;--gold:#9C7C12;--ink:#191917;--ink2:#5B5750;--ink3:#8F897E;--line:#E4DFD5;--ok:#1B7A4B;--stop:#C0392B;--up:#C0392B;--warn:#9C7C12;--red:var(--stop);--green:var(--ok)}
   html[data-theme="dark"]{
   --bg:#0F1720;--card:#18222E;--card2:#1E2A38;--line:#2A3846;
   --ink:#E8EEF5;--ink2:#9FB0C0;--ink3:#6B7C8D;
@@ -420,6 +420,7 @@ details.fold[open]{content-visibility:visible}
   --stop:#FF6B6B;    /* 停手 / 未过闸 / 高危（偏粉红，与 --up 的纯红区分：表示"禁止"而非"上涨"） */
   --grade3:#FF8A5C;  /* 风险分级第 3 档「橙」（≤−25% / 偏离 −12% / 关注）：独立刻度，不与上面合并 */
   --muted:#7A8794;   /* 统一中性灰（合并原 7 种相近灰） */
+  --red:var(--stop);--green:var(--ok);
 }
 
   /* -- v3 外观层：浅色为底，可切深色 -- */
@@ -427,10 +428,86 @@ details.fold[open]{content-visibility:visible}
   h1,h2,h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;letter-spacing:.01em}
   .top{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important}
   *{-webkit-tap-highlight-color:transparent}
-  #themer{position:fixed;right:14px;top:14px;z-index:999;width:36px;height:36px;border-radius:50%;
-    border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:15px;line-height:1;
-    display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  #themer:active{transform:scale(.94)}
+  #themer{height:28px;padding:0 10px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card2);color:var(--ink2);font-size:11.5px;font-weight:600;line-height:1;
+    display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  #themer:hover{border-color:var(--blue);color:var(--ink)}
+  #themer:active{transform:scale(.96)}
+
+  /* 浅色主题完整覆盖知识库 / 早报卡片（消除白底黑块与发白文字） */
+  html:not([data-theme="dark"]) .kbk-slide,
+  html:not([data-theme="dark"]) .kbbox,
+  html:not([data-theme="dark"]) .kbc,
+  html:not([data-theme="dark"]) .kbk-sheet{
+    background:var(--card);border-color:var(--line);color:var(--ink);
+  }
+  html:not([data-theme="dark"]) .kbbox{background:var(--card2);color:var(--ink2)}
+  html:not([data-theme="dark"]) .kbc{background:var(--card);border-left-color:var(--blue)}
+  html:not([data-theme="dark"]) .kbc-news{border-left-color:var(--gold)}
+  html:not([data-theme="dark"]) .kbk-slide:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(31,95,153,.10)}
+  html:not([data-theme="dark"]) .kbk-slide:before{background:radial-gradient(circle,rgba(31,95,153,.10),transparent 70%)}
+  html:not([data-theme="dark"]) .kbk-shead{border-bottom-color:var(--line)}
+  html:not([data-theme="dark"]) .kbk-date,
+  html:not([data-theme="dark"]) .kbk-meta,
+  html:not([data-theme="dark"]) .kbbox .kb-none,
+  html:not([data-theme="dark"]) .kbk-empty{color:var(--ink3)}
+  html:not([data-theme="dark"]) .kbk-meta b{color:var(--ink2)}
+  html:not([data-theme="dark"]) .kbk-dom{background:rgba(31,95,153,.12);color:var(--blue)}
+  html:not([data-theme="dark"]) .kbk-badge{background:rgba(27,122,75,.12);color:var(--ok)}
+  html:not([data-theme="dark"]) .kbk-more{color:var(--blue)}
+  html:not([data-theme="dark"]) .kbk-one{color:var(--ink2)}
+  html:not([data-theme="dark"]) .kbk-dot{background:var(--line)}
+  html:not([data-theme="dark"]) .kbk-dot.on{background:var(--blue)}
+  html:not([data-theme="dark"]) .kbk-flow::-webkit-scrollbar-thumb{background:var(--line)}
+  html:not([data-theme="dark"]) .kbk-close,
+  html:not([data-theme="dark"]) .kbk-nav{
+    background:var(--card2);border-color:var(--line);color:var(--ink2);
+  }
+  html:not([data-theme="dark"]) .kbk-close:hover,
+  html:not([data-theme="dark"]) .kbk-nav:hover{background:var(--line);color:var(--ink);border-color:var(--blue)}
+  html:not([data-theme="dark"]) .kbsep-nav button{
+    background:var(--card2);border-color:var(--line);color:var(--ink2);
+  }
+  html:not([data-theme="dark"]) .kbsep-nav button:hover{border-color:var(--blue)}
+  html:not([data-theme="dark"]) .kbsep-nav button.on{
+    background:rgba(31,95,153,.12);border-color:var(--blue);
+  }
+  html:not([data-theme="dark"]) .kbsep-nav .kbsep-w{color:var(--ink3)}
+  html:not([data-theme="dark"]) .kbsep-nav .kbsep-d{color:var(--ink)}
+  html:not([data-theme="dark"]) .kbsep-nav .kbsep-nm{color:var(--ink2)}
+  html:not([data-theme="dark"]) .kbsep-nav button.on .kbsep-d,
+  html:not([data-theme="dark"]) .kbsep-nav button.on .kbsep-nm{color:var(--blue)}
+  html:not([data-theme="dark"]) .kbsep-nav .kbsep-more{color:var(--blue);border-color:var(--blue);background:transparent}
+  html:not([data-theme="dark"]) .kbsep-stamp{background:rgba(31,95,153,.08);border-left-color:var(--blue);color:var(--ink2)}
+  html:not([data-theme="dark"]) .kbc-title,
+  html:not([data-theme="dark"]) .kbk-name,
+  html:not([data-theme="dark"]) .kbk-stitle{color:var(--ink)}
+  html:not([data-theme="dark"]) .kbc-bd,
+  html:not([data-theme="dark"]) .kbc .kb-li,
+  html:not([data-theme="dark"]) .kb-tbl td{color:var(--ink2)}
+  html:not([data-theme="dark"]) .kbc-tag{background:rgba(31,95,153,.10);color:var(--blue);border-color:rgba(31,95,153,.28)}
+  html:not([data-theme="dark"]) .kbc .kb-n{color:var(--blue)}
+  html:not([data-theme="dark"]) .kbc .kb-h4{color:var(--gold)}
+  html:not([data-theme="dark"]) .kbc .kb-quote{
+    background:rgba(31,95,153,.07);border-left-color:var(--blue);color:var(--ink2);
+  }
+  html:not([data-theme="dark"]) .kbc .kb-quote b{color:var(--ink)}
+  html:not([data-theme="dark"]) .kb-tbl th,
+  html:not([data-theme="dark"]) .kb-tbl td{border-color:var(--line)}
+  html:not([data-theme="dark"]) .kb-tbl th{background:rgba(31,95,153,.10);color:var(--ink)}
+  html:not([data-theme="dark"]) .kbc .kb-callout{
+    background:rgba(156,124,18,.10);border-color:rgba(156,124,18,.32);color:#6B5308;
+  }
+  html:not([data-theme="dark"]) .kbc .kb-impact{
+    background:rgba(27,122,75,.09);border-color:rgba(27,122,75,.28);color:#145C38;
+  }
+  html:not([data-theme="dark"]) .kbcode,
+  html:not([data-theme="dark"]) .kbbox code{
+    background:rgba(31,95,153,.10);color:#174775;
+  }
+  html:not([data-theme="dark"]) .kb-legacy-noise{
+    opacity:.62;font-size:12px;color:var(--ink3);
+  }
 
 
   /* ══════════ v2 版式：折叠块 / 表格定宽 / 可读性 ══════════ */
@@ -524,7 +601,6 @@ details.fold[open]{content-visibility:visible}
 
 </head>
 <body>
-<button aria-label="切换深浅色" id="themer">◐</button>
 <div class="wrap">
 
 <div class="top">
@@ -533,7 +609,10 @@ details.fold[open]{content-visibility:visible}
       <a class="back-pill" href="./index.html">← 汇总首页</a>
       <a class="back-pill" href="./summary.html">📊 总结榜</a>
     </div>
-    <span class="sync-stamp" id="syncStamp">数据同步：—</span>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="sync-stamp" id="syncStamp">数据同步：—</span>
+      <button aria-label="切换深浅色" id="themer" type="button">◐</button>
+    </div>
   </div>
   <h1>ETF 投资监控台</h1>
   <div class="sub">10只标的池（含中证A500）+ 小米01810 ｜ 评分由高到低 · 价格实时抓取</div>
@@ -3698,6 +3777,73 @@ function kbHtmlOf(text){
   __KB_CACHE[k]=out; return out;
 }
 
+window.__RICH_STORIES__ = window.__RICH_STORIES__ || null;
+window.__RICH_STORIES_VER__ = window.__RICH_STORIES_VER__ || 0;
+function extractConceptKey(text){
+  var m = String(text||'').match(/概念[：:]\s*([^（(\n]{2,40})/);
+  return m ? m[1].replace(/\*+/g,'').trim() : '';
+}
+function upgradeRichStory(text, dateStr){
+  var s = String(text||'').trim();
+  if(!s || !dateStr || dateStr < '2026-12-07') return s;
+  var isShort = (s.length < 1400) || (s.indexOf('## 一、故事与直觉') >= 0);
+  if(!isShort) return s;
+  var map = window.__RICH_STORIES__;
+  if(!map) return s;
+  var key = extractConceptKey(s);
+  var st = key ? (map[key] || null) : null;
+  if(!st){
+    var keys = Object.keys(map);
+    for(var i=0;i<keys.length;i++){
+      if(s.slice(0,120).indexOf(keys[i])>=0){ st = map[keys[i]]; break; }
+    }
+  }
+  if(!st) return s;
+  var livePart = '';
+  var mLive = s.match(/##\s*三、今日实盘映射[^\n]*\n([\s\S]*?)(?=\n##\s|$)/);
+  if(mLive && mLive[1]){
+    livePart = '\n\n### 今日实盘映射（' + dateStr + ' 实时盘面）\n' + mLive[1].trim();
+  }
+  var metas = (st.metaphors||[]).map(function(x){ return '- ' + x; }).join('\n');
+  var lifes = (st.life_examples||[]).map(function(x){ return '- ' + x; }).join('\n');
+  return '# 今日硬核知识点 · ' + dateStr + ' · 概念：' + st.name + '（' + (st.en||'') + '）\n'
+    + '> 主题一句话：' + (st.one||'') + '\n\n'
+    + '## 一、故事\n' + (st.story||'') + '\n\n'
+    + '## 二、这个概念是什么\n' + (st.concept_what||'') + '\n\n'
+    + '## 三、故事里的隐喻对应\n' + metas + '\n\n'
+    + '## 四、生活中的例子\n' + lifes + '\n\n'
+    + '## 五、怎么用到工作和投资\n' + (st.action||'')
+    + livePart
+    + '\n\n> 收束一句：' + (st.closing||'');
+}
+function annotateLegacyNoise(text){
+  var s = String(text||'');
+  var re = /(中餐申遗|中国餐桌|沪上阿姨|阿尔斯通)/;
+  if(!re.test(s)) return s;
+  return s.split('\n').map(function(line){
+    if(re.test(line) && line.indexOf('旧源杂讯') < 0){
+      return line + '（旧源杂讯，已在新版过滤）';
+    }
+    return line;
+  }).join('\n');
+}
+(function loadRichStoriesOnce(){
+  if(window.__RICH_STORIES_LOADING__) return;
+  window.__RICH_STORIES_LOADING__ = true;
+  fetch('./data/knowledge_stories.json', {cache:'force-cache'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(arr){
+      if(!Array.isArray(arr) || !arr.length) return;
+      var m = {};
+      arr.forEach(function(it){ if(it && it.name) m[it.name] = it; });
+      window.__RICH_STORIES__ = m;
+      window.__RICH_STORIES_VER__ = (window.__RICH_STORIES_VER__||0) + 1;
+      try{ if(typeof __KB_CACHE === 'object') { for(var k in __KB_CACHE) delete __KB_CACHE[k]; } }catch(e){}
+      try{ if(typeof renderKbSeparate === 'function') renderKbSeparate('know'); }catch(e){}
+      try{ if(typeof renderKnowCards === 'function' && window.__KB_ROWS && window.__KB_ROWS.length) renderKnowCards(window.__KB_ROWS); }catch(e){}
+    }).catch(function(){});
+})();
+
 function renderKbSeparate(kind){
   var box=document.getElementById(kind==='macro'?'kbSepMacroBox':'kbSepKnowBox');
   var nav=document.getElementById(kind==='macro'?'kbSepMacroNav':'kbSepKnowNav');
@@ -3722,7 +3868,8 @@ function renderKbSeparate(kind){
     var d=String(r['日期']||'').slice(0,10); if(!d) return;
     if(seen[d]) return;
     seen[d]=1;
-    issues.push({date:d, text:raw});
+    var text=(kind==='know')?upgradeRichStory(raw, d):annotateLegacyNoise(raw);
+    issues.push({date:d, text:text});
   });
   issues.sort(function(a,b){ return a.date<b.date?1:-1; });
 
@@ -3730,13 +3877,13 @@ function renderKbSeparate(kind){
     if(nav) nav.innerHTML='';
     if(meta) meta.textContent='';
     box.innerHTML='<div style="padding:16px;border-radius:9px;background:rgba(232,179,57,.10);border-left:3px solid #E8B339;color:#E8B339;font-size:13px">'
-      +'当天内容尚未写入。该字段由自动化任务每天凌晨写入资料库，未写入时此处为空。'
-      +'<br>负责任务：'+(kind==='macro'?'「每日宏观财经早报」（每天 00:05）':'「每日一个硬核知识点」（每天 00:20）')+'</div>';
+      +'当天内容尚未写入。该字段由盘后自动化任务自动同步写入。'
+      +'<br>负责任务：'+(kind==='macro'?'「每日宏观财经早报」':'「每日一个硬核知识点」')+'</div>';
     return;
   }
 
-  // —— 内容签名：同一批数据不重复重建 ——
-  var sig=kind+'#'+issues.length+'#'+issues[0].date+'#'+(issues[0].text.length);
+  // —— 内容签名：同一批数据不重复重建（包含热升级版本号）——
+  var sig=kind+'#'+issues.length+'#'+issues[0].date+'#'+(issues[0].text.length)+'#v'+(window.__RICH_STORIES_VER__||0);
   if(box.__sig===sig && box.__built) return;
   box.__sig=sig;
 
@@ -4943,11 +5090,12 @@ function renderKnowCards(rows){
       var t=String(r['硬核知识点']==null?'':r['硬核知识点']).trim();
       if(t.length<8||t==='—'||t==='-') return;
       var d=String(r['日期']||'').slice(0,10); if(!d) return;
+      t=upgradeRichStory(t, d);
       var ex=kbExtraOf(t);              // 【2026-11-11】53 篇全文正则只跑一次，切页签复用
       list.push({date:d, text:t, name:ex.name, full:(ex.full||ex.name), one:ex.one, dom:ex.dom});
     });
     if(!list.length){
-      flow.innerHTML='<div class="kbk-empty">这一栏由自动化任务在每天 00:00 生成后自动写入，<br>当前数据库里还没有可用内容。跑过一轮后这里就会出现第 1 张卡。</div>';
+      flow.innerHTML='<div class="kbk-empty">这一栏由盘后自动化任务自动同步写入，<br>当前数据库里还没有可用内容。跑过一轮后这里就会出现第 1 张卡。</div>';
       if(dots) dots.innerHTML='';
       if(phase) phase.textContent='暂无内容';
       return;
@@ -5086,7 +5234,7 @@ function renderKnowCards(rows){
     if(!issues.length){
       if(phaseEl) phaseEl.textContent='';
       navEl.innerHTML='<span class="kbnav-empty">'+(emptyMsg||'暂无内容')+'</span>';
-      boxEl.innerHTML='<div class="kb-none">这一栏由自动化任务在每天 00:00 生成后自动写入，<br>当前数据库里还没有可用内容。跑过一轮后这里就会出现第 1 期。</div>';
+      boxEl.innerHTML='<div class="kb-none">这一栏由盘后自动化任务自动同步写入，<br>当前数据库里还没有可用内容。跑过一轮后这里就会出现第 1 期。</div>';
       return;
     }
     if(phaseEl) phaseEl.textContent='共 '+issues.length+' 期 · 点上方期号翻看';

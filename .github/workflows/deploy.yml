@@ -83,6 +83,7 @@ jobs:
           cp index.html dashboard.html summary.html db-shim.js manifest.json _site/
           cp -r icons/. _site/icons/
           cp data/daily.json data/daily-30.json data/cot.json data/meta.json _site/data/
+          [ -f data/knowledge_stories.json ] && cp data/knowledge_stories.json _site/data/
           touch _site/.nojekyll
 
       - name: Setup Pages

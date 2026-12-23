@@ -146,12 +146,102 @@ footer a{color:var(--blue)}
   .overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.dual-box{
+  background:var(--card);border:1.5px solid var(--blue);border-radius:15px;
+  padding:14px 15px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.dual-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dual-hd h2{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.dual-hd .sub{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.dual-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dual-budget{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ink2);font-weight:600}
+.dual-budget input{
+  width:68px;height:28px;padding:0 7px;border-radius:8px;border:1px solid var(--line2);
+  background:var(--card2);color:var(--ink);font-weight:700;font-size:12px;text-align:right;
+  font-variant-numeric:tabular-nums;font-family:inherit;
+}
+.dual-budget input.pct{width:50px}
+.dual-budget input.cash{width:74px}
+.verdict-card{
+  background:var(--card2);border:1.5px solid var(--line2);border-radius:12px;padding:12px 13px;margin-bottom:10px;
+}
+.verdict-card.ok{border-color:var(--ok)}
+.verdict-card.warn{border-color:var(--warn)}
+.verdict-card.stop{border-color:var(--stop)}
+.vc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.vc-title{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.vc-time{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vc-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.vc-item .vl{font-size:10.5px;color:var(--ink3);font-weight:700}
+.vc-item .vv{font-size:14.5px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.vc-item .vs{font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4}
+.gate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.gate-item{
+  background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;
+  display:flex;flex-direction:column;gap:2px;
+}
+.gate-item.g-ok{border-left:3px solid var(--ok)}
+.gate-item.g-warn{border-left:3px solid var(--warn)}
+.gate-item.g-stop{border-left:3px solid var(--stop)}
+.gate-item .gl{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10.5px;color:var(--ink3);font-weight:700}
+.gate-item .gv{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gate-item .gs{font-size:10.5px;color:var(--ink2);line-height:1.35}
+.sniper-box{
+  background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;
+}
+.sn-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:800}
+.sn-sub{font-size:11px;color:var(--ink2);margin-top:3px;line-height:1.45}
+.prog-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:7px 0 8px}
+.prog-fill{height:100%;background:var(--blue);border-radius:999px;transition:width .25s ease}
+.prog-fill.full{background:var(--ok)}
+.ladder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lad-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.lad-title{font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:5px;display:flex;justify-content:space-between}
+.lad-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:11px;padding:4px 6px;border-radius:6px;margin-bottom:3px;
+  font-variant-numeric:tabular-nums;color:var(--ink2);background:var(--card2);
+}
+.lad-row:last-child{margin-bottom:0}
+.lad-row.on{background:var(--pill-ok-bg);color:var(--ok);font-weight:700;border:1px solid var(--ok)}
+.lad-row .lt{font-weight:700;white-space:nowrap}
+.lad-row .lr{text-align:right;font-size:10.5px}
+.hold-box{
+  background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;
+}
+.hold-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:800;margin-bottom:6px}
+.stack-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--line);margin-bottom:6px}
+.sb-ndx{background:var(--blue)}.sb-hk{background:var(--warn)}.sb-gld{background:var(--gold)}.sb-cash{background:var(--ok)}
+.hold-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.hold-legend b{color:var(--ink)}
+.hold-note{font-size:11px;color:var(--ink2);margin-top:5px;line-height:1.45}
+.dual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dual-card{
+  background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+}
+.dc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.dc-title{font-size:13.5px;font-weight:800}
+.dc-ch{font-size:11px;color:var(--ink3)}
+.dc-met{font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.45}
+.dc-amt{font-size:14px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;margin-top:2px}
+.dc-rule{font-size:11px;color:var(--ink3);line-height:1.45}
+.dc-warn{font-size:11px;color:var(--stop);font-weight:600;line-height:1.4}
+.dual-foot{
+  margin-top:10px;padding-top:8px;border-top:1px dashed var(--line2);
+  font-size:11px;color:var(--ink3);line-height:1.55;
+}
 @media(max-width:640px){
   .wrap{padding:12px 11px 24px}
   .topbar{padding:14px 14px}
   .brand h1{font-size:18px}
   .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .cards{grid-template-columns:1fr;gap:10px}
+  .vc-grid{grid-template-columns:1fr;gap:6px}
+  .gate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .ladder-grid{grid-template-columns:1fr;gap:6px}
+  .dual-grid{grid-template-columns:1fr;gap:8px}
   .nav-card{min-height:auto;padding:13px 14px}
   .hide-sm{display:none}
   th,td{padding:8px 5px;font-size:12px}
@@ -205,6 +295,34 @@ footer a{color:var(--blue)}
         <span class="hint" id="ovUsSub">原生指数 300 周 + 纯 PE</span>
       </div>
     </div>
+  </section>
+
+  <section class="dual-box" id="dualCoreBox">
+    <div class="dual-hd">
+      <div>
+        <h2>🎯 双核杠铃今日决策舱 · 70% 纳指 + 30% 黄金</h2>
+        <div class="sub">85% 常规 + 15% 封顶暴跌弹药库（上限 ¥6,000）· 原生并发 6 路实时雷达</div>
+      </div>
+      <div class="dual-ctrl">
+        <label class="dual-budget">月预算 ¥<input id="dualBudget" type="number" min="500" step="500" value="3000" /></label>
+        <label class="dual-budget">弹药留存<input id="dualReservePct" class="pct" type="number" min="0" max="35" step="5" value="15" />%</label>
+        <label class="dual-budget">弹药现金 ¥<input id="dualCashInput" class="cash" type="number" min="0" step="100" value="1423" /></label>
+      </div>
+    </div>
+    <div id="todayVerdictCard" class="verdict-card">
+      <div class="vc-hd">
+        <div class="vc-title">🚦 今日买入裁决卡</div>
+        <span class="nc-badge">雷达同步中…</span>
+      </div>
+      <div class="dc-ch">正在直连 CBOE / 信用利差 / 美元汇率 / 官方美债 / NDX / 东财净值…</div>
+    </div>
+    <div id="gateCheckGrid" class="gate-grid"></div>
+    <div id="sniperLadder" class="sniper-box"></div>
+    <div id="holdingsBar" class="hold-box"></div>
+    <div class="dual-grid" id="dualGrid">
+      <div class="dual-card"><div class="dc-ch">正在同步最新 GitHub 数据…</div></div>
+    </div>
+    <div class="dual-foot" id="dualFoot">正在加载再平衡与宏观提示…</div>
   </section>
 
   <div class="sec-title">
@@ -543,10 +661,400 @@ footer a{color:var(--blue)}
       });
       $('quickBody').innerHTML=html||'<tr><td colspan="5" style="color:var(--ink3);text-align:center">暂无评分数据</td></tr>';
       $('tblSub').textContent='权重：A/港 55/30/15 · 美股 50/15/35 · 红利 65/35/0 · 黄金 40/30/30 · 点击行进监控台';
+
+      // Render Dual-Core Barbell Cockpit v2.3.0 (70% 021000 + 30% 518850 · 85/15 capped ammo)
+      var dGld=details.find(function(x){return x.name==='黄金';});
+      var mGoldPx=String(r['标的明细']||'').match(/黄金\s+518850\s+([\d.]+)(?:\s*\(([+-]?[\d.]+%)\))?/);
+      var gldPx=mGoldPx?num(mGoldPx[1]):null;
+      var gldChg=mGoldPx&&mGoldPx[2]?mGoldPx[2]:'';
+      var gldHi=11.985;
+      rows.forEach(function(row){
+        var mg=String(row['标的明细']||'').match(/黄金\s+518850\s+([\d.]+)/);
+        if(mg){ var v=num(mg[1]); if(v!=null && v>gldHi) gldHi=v; }
+      });
+      var gldDd=(gldPx!=null && gldHi>0)?((gldPx/gldHi-1)*100):null;
+      var usNdx=extra.usNDX||{};
+      var ndxEv=evs['纳指100']||null;
+      var rawHold=String(r['买入记录']||'');
+      var mHkPx=String(r['标的明细']||'').match(/港股通互联网\s+159792\s+([\d.]+)/);
+      var hkPx=mHkPx?num(mHkPx[1]):null;
+      window.__LAST_DUAL_CTX__={
+        dNdx:dNdx, dGld:dGld, pNdx:pNdx, usNdx:usNdx, ndxEv:ndxEv,
+        gldPx:gldPx, gldChg:gldChg, gldHi:gldHi, gldDd:gldDd,
+        hkPx:hkPx, rawHold:rawHold,
+        goldRatio:goldRatio, goldUsd:(extra.gold&&extra.gold.usd)||null, y10:y10,
+        radar: window.__LAST_RADAR__ || null
+      };
+      initDualCashFromHoldings(parseRealHoldings(rawHold));
+      renderDualBarbell();
+      fetch('./data/radar.json?_='+Date.now()+(force?'&force=1':''), {cache:'no-store'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(rad){
+          if(rad && window.__LAST_DUAL_CTX__){
+            window.__LAST_RADAR__=rad;
+            window.__LAST_DUAL_CTX__.radar=rad;
+            renderDualBarbell();
+          }
+        }).catch(function(){});
     }).catch(function(err){
       $('topSub').textContent='数据加载失败：'+String(err&&err.message||err);
     });
   }
+
+  function parseRealHoldings(raw){
+    var snap={ndxCore:1778.86, ndxLegacy:3479.18, goldShares:0, goldRmb:0, hkShares:8100, cash:1422.74, isLive:false, srcLabel:'2026-12-22实盘快照'};
+    var s=String(raw||'').trim();
+    if(!s || s.indexOf('2026-11-11')>=0) return snap;
+    var parsed={ndxCore:0, ndxLegacy:0, goldShares:0, goldRmb:0, hkShares:0, cash:0, isLive:true, srcLabel:'GitHub实时'};
+    var foundAny=false;
+    s.split(/[\n；;]+/).forEach(function(line){
+      var t=line.trim();
+      if(!t || t.charAt(0)==='#') return;
+      var mCash=t.match(/^现金\s+([\d,.]+)/);
+      if(mCash){ parsed.cash=parseFloat(mCash[1].replace(/,/g,''))||0; foundAny=true; return; }
+      if(/021000|核心|016452|016453/.test(t)){
+        var m0=t.match(/¥([\d,.]+)/);
+        if(m0){ parsed.ndxCore+=parseFloat(m0[1].replace(/,/g,''))||0; foundAny=true; }
+        return;
+      }
+      if(/待清|017437|017436|华宝/.test(t)){
+        var mn=t.match(/¥([\d,.]+)/);
+        if(mn){ parsed.ndxLegacy+=parseFloat(mn[1].replace(/,/g,''))||0; foundAny=true; }
+        return;
+      }
+      if(/黄金/.test(t) && /场外/.test(t)){
+        var mg0=t.match(/¥([\d,.]+)/);
+        if(mg0){ parsed.goldRmb+=parseFloat(mg0[1].replace(/,/g,''))||0; foundAny=true; }
+        return;
+      }
+      var mGld=t.match(/518850\s+([\d,.]+)/);
+      if(mGld){ parsed.goldShares+=parseFloat(mGld[1].replace(/,/g,''))||0; foundAny=true; return; }
+      var mHk=t.match(/159792\s+([\d,.]+)/);
+      if(mHk){ parsed.hkShares+=parseFloat(mHk[1].replace(/,/g,''))||0; foundAny=true; return; }
+    });
+    return foundAny ? parsed : snap;
+  }
+
+  function initDualCashFromHoldings(h){
+    var cEl=$('dualCashInput');
+    if(!cEl||!h) return;
+    try{
+      var sv=localStorage.getItem('etf_dual_cash');
+      if(sv!=null && sv!=='' && isFinite(parseFloat(sv))) return;
+    }catch(e){}
+    cEl.value=String(Math.round(h.cash||0));
+  }
+
+  function fmtPct(v, dp){
+    if(v==null||!isFinite(v)) return '—';
+    return (v>=0?'+':'')+v.toFixed(dp==null?2:dp)+'%';
+  }
+
+  function renderDualBarbell(){
+    var ctx=window.__LAST_DUAL_CTX__;
+    var grid=$('dualGrid'), foot=$('dualFoot'), vc=$('todayVerdictCard'), gg=$('gateCheckGrid'), sl=$('sniperLadder'), hb=$('holdingsBar');
+    if(!ctx||!grid) return;
+    var CAP=6000;
+    var bEl=$('dualBudget'), rEl=$('dualReservePct'), cEl=$('dualCashInput');
+    var budget=bEl?(parseFloat(bEl.value)||3000):3000;
+    if(budget<500) budget=500;
+    var reservePct=rEl?parseFloat(rEl.value):15;
+    if(!isFinite(reservePct)) reservePct=15;
+    if(reservePct<0) reservePct=0;
+    if(reservePct>35) reservePct=35;
+    var hold=parseRealHoldings(ctx.rawHold);
+    var ammoCash=cEl?parseFloat(cEl.value):Math.round(hold.cash);
+    if(!isFinite(ammoCash)||ammoCash<0) ammoCash=0;
+    var resMo=(ammoCash<CAP)?Math.round(budget*(reservePct/100)):0;
+    var regMo=budget-resMo;
+    var rad=ctx.radar||{};
+
+    // Beijing time (UTC+8 via UTC getters)
+    var bjt=new Date(Date.now()+8*3600*1000);
+    var wd=bjt.getUTCDay();
+    var hh=bjt.getUTCHours(), mm=bjt.getUTCMinutes();
+    var isTradingDay=(wd>=1 && wd<=5);
+    var isAutoDcaDay=(wd===2 || wd===4);
+    var beforeCutoff=(hh<15);
+    var beforeGoldCut=(hh<14)||(hh===14&&mm<55);
+    var wdNames=['周日','周一','周二','周三','周四','周五','周六'];
+    var bjtStr=String(bjt.getUTCMonth()+1).padStart(2,'0')+'-'+String(bjt.getUTCDate()).padStart(2,'0')+' '+wdNames[wd]+' '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+' BJT';
+
+    // Prefer live /data/radar.json signals, fallback cleanly to GitHub daily.json
+    var nSc=ctx.dNdx?ctx.dNdx.total:null;
+    var nPx=rad.ndxPx!=null?num(rad.ndxPx):(ctx.usNdx&&ctx.usNdx.px!=null?num(ctx.usNdx.px):null);
+    var nHi52=rad.ndxHi52!=null?num(rad.ndxHi52):(ctx.usNdx&&ctx.usNdx.hi52!=null?num(ctx.usNdx.hi52):(nPx!=null&&ctx.usNdx&&ctx.usNdx.dd!=null?nPx/(1+num(ctx.usNdx.dd)/100):null));
+    var nDd=rad.ndxDd52!=null?num(rad.ndxDd52):(ctx.usNdx&&ctx.usNdx.dd!=null?num(ctx.usNdx.dd):null);
+    var nMa=rad.ndxMa200Dev!=null?num(rad.ndxMa200Dev):(ctx.usNdx&&ctx.usNdx.maDev!=null?num(ctx.usNdx.maDev):null);
+    var nSlope=rad.ndxMa200Slope20!=null?num(rad.ndxMa200Slope20):null;
+    var nqPx=rad.nqPx!=null?num(rad.nqPx):null;
+    var nqChg=rad.nqChg!=null?num(rad.nqChg):null;
+    var nqSniper=(nqChg!=null && nqChg<=-1.0);
+    var vixRatio=rad.vixRatio!=null?num(rad.vixRatio):null;
+    var crChg20=rad.creditChg20!=null?num(rad.creditChg20):null;
+    var crChg60=rad.creditChg60!=null?num(rad.creditChg60):null;
+    var y10=rad.us10y!=null?num(rad.us10y):ctx.y10;
+    var y2=rad.us2y!=null?num(rad.us2y):null;
+    var spread10_2=rad.spread10y2y!=null?num(rad.spread10y2y):(y10!=null&&y2!=null?(y10-y2):null);
+    var dxy=rad.dxy!=null?num(rad.dxy):null;
+    var dxyChg=rad.dxyChg!=null?num(rad.dxyChg):null;
+    var usdcny=rad.usdcny!=null?num(rad.usdcny):null;
+    var usdcnyChg=rad.usdcnyChg!=null?num(rad.usdcnyChg):null;
+    var gPx=rad.gldLivePx!=null?num(rad.gldLivePx):ctx.gldPx;
+    var gChgStr=rad.gldLiveChgPct!=null?fmtPct(num(rad.gldLiveChgPct),2):ctx.gldChg;
+    var gNav=rad.nav518850!=null?num(rad.nav518850):null;
+    var gPrem=rad.gldPremPct!=null?num(rad.gldPremPct):((gPx!=null&&gNav!=null&&gNav>0)?((gPx/gNav-1)*100):null);
+    var gHi=ctx.gldHi||11.985;
+    if(gPx!=null && gPx>gHi) gHi=gPx;
+    var gDd=(gPx!=null && gHi>0)?((gPx/gHi-1)*100):ctx.gldDd;
+    var gT30=gHi*0.70, gT40=gHi*0.60, gT50=gHi*0.50;
+    var creditAlert=(crChg20!=null && crChg20<=-4.0);
+    var vixInverted=(vixRatio!=null && vixRatio>1.05);
+    var suspended=!!rad.suspended021000;
+
+    // Holdings math
+    var ndxTot=hold.ndxCore+hold.ndxLegacy;
+    var gldVal=(hold.goldShares>0&&gPx!=null)?(hold.goldShares*gPx):(hold.goldRmb||0);
+    var hkVal=(hold.hkShares>0)?(hold.hkShares*(ctx.hkPx||0.465)):0;
+    var dualTot=ndxTot+gldVal;
+    var wNdxDual=dualTot>0?(ndxTot/dualTot*100):100;
+    var wGldDual=dualTot>0?(gldVal/dualTot*100):0;
+    var grandTot=ndxTot+gldVal+hkVal+ammoCash;
+
+    // Nasdaq multiplier & sniper tier
+    var nTier=0, nMult=1.0, nZone='1.0x 常规周投', nCls='warn', nFreq='2×¥200', nFirePct=0;
+    if(nDd!=null && nDd<=-30){ nTier=3; nMult=2.0; nZone='T3 满载狙击'; nCls='ok'; nFreq='5×¥200'; nFirePct=70; }
+    else if((nDd!=null && nDd<=-20)||vixInverted){ nTier=2; nMult=1.5; nZone='T2 恐慌加速'; nCls='ok'; nFreq='4×¥200'; nFirePct=40; }
+    else if(nDd!=null && nDd<=-15){ nTier=1; nMult=1.25; nZone='T1 回撤加码'; nCls='ok'; nFreq='3×¥200'; nFirePct=25; }
+    else if((nDd!=null && nDd>-5)&&(nSc!=null && nSc<50)){ nTier=0; nMult=0.7; nZone='0.7x 高位控速'; nCls='stop'; nFreq='2×¥200'; nFirePct=0; }
+
+    // Gold multiplier & sniper tier
+    var gSc=ctx.dGld?ctx.dGld.total:null;
+    var gTier=0, gMult=1.0, gZone='1.0x 正常分批', gCls='warn', gFirePct=0;
+    if(gDd!=null && gDd<=-50){ gTier=3; gMult=2.0; gZone='T3 冰点狙击'; gCls='ok'; gFirePct=60; }
+    else if((gPx!=null&&gPx<=gT40)||(ctx.goldRatio!=null&&ctx.goldRatio<1.5)){ gTier=2; gMult=1.5; gZone='T2 极端深坑'; gCls='ok'; gFirePct=35; }
+    else if(gDd!=null && gDd<=-30){ gTier=1; gMult=1.3; gZone='T1 深洗分批'; gCls='ok'; gFirePct=0; }
+    else if(gDd!=null && gDd>-5){ gTier=0; gMult=0.6; gZone='0.6x 近高控速'; gCls='stop'; gFirePct=0; }
+
+    // Combined sniper fire
+    var firePct=Math.max(nFirePct, gFirePct);
+    var fireAmt=firePct>0?Math.round(ammoCash*firePct/100):0;
+    var nRegBase=regMo*0.70, gRegBase=regMo*0.30;
+    var nMo=Math.round(nRegBase*nMult), nWk=Math.round(nMo/4.3);
+    var gMo=Math.round(gRegBase*gMult);
+    var gHands=(gPx&&gPx>0)?Math.max(1,Math.round(gMo/(gPx*100))):1;
+    var gEst=(gPx&&gPx>0)?Math.round(gHands*gPx*100):gMo;
+
+    // 1) Today Verdict Card (#todayVerdictCard)
+    if(vc){
+      var vBadgeCls='ok', vBadgeTxt='🟢 正常执行', vcCls='ok';
+      if(creditAlert){ vBadgeCls='stop'; vBadgeTxt='🔴 信用警报 · 暂停追买'; vcCls='stop'; }
+      else if(firePct>0){ vBadgeCls='ok'; vBadgeTxt='🔥 触发狙击开火'; vcCls='ok'; }
+      else if(!isTradingDay){ vBadgeCls='warn'; vBadgeTxt='🟡 非交易日 · 仅观察'; vcCls='warn'; }
+      else if(!beforeCutoff){ vBadgeCls='warn'; vBadgeTxt='🟡 已过15:00 · 顺延下交易日'; vcCls='warn'; }
+
+      var nTodayTxt='今日 ¥0', nTodaySub='';
+      if(creditAlert || suspended){
+        nTodayTxt='¥0';
+        nTodaySub=creditAlert?'信用利差警报，暂缓买入':'021000 暂停申购，暂缓买入';
+      }else if(!isTradingDay || (wd===5 && !beforeCutoff)){
+        nTodayTxt='¥0';
+        nTodaySub='⛔ 周五15:00后/周末禁挂单，避免锁钱3天盲赌下周一';
+      }else if(nTier>=1){
+        nTodayTxt='手动补 ¥200';
+        nTodaySub='周二/四自动扣外，暴跌加枪共 '+nFreq;
+      }else if(isAutoDcaDay){
+        nTodayTxt='自动扣 ¥200';
+        nTodaySub='周二/四南方App已托管，无需手动'+(nqSniper?'；NQ期货大跌，可额外补1枪':'');
+      }else if(nqSniper){
+        nTodayTxt='⚡ 14:45 补枪 ¥200';
+        nTodaySub='NQ期货大跌 '+fmtPct(nqChg,2)+'，14:45前顺手加1笔';
+      }else{
+        nTodayTxt='今日 ¥0';
+        nTodaySub='常规靠周二/四自动扣；仅暴跌档或14:30 NQ≤-1%手动加枪';
+      }
+
+      var gTodayHands=0, gTodayTxt='观望等待';
+      if(!creditAlert){
+        if(gTier>=2){ gTodayHands=2; gTodayTxt='买 2 手'; }
+        else if(wGldDual<15 && gDd!=null && gDd<=-30){ gTodayHands=1; gTodayTxt='买 1 手破冰'; }
+        else if(gDd!=null && gDd<=-30){ gTodayHands=1; gTodayTxt='可分批 1 手'; }
+      }
+      var gGap40=(gPx!=null&&gPx>0)?((gT40/gPx-1)*100):null;
+      var gPremStr=gPrem!=null?((gPrem>=0?'溢价+':'折价')+gPrem.toFixed(2)+'%'):'折溢价加载中';
+      var gTodaySub=(isTradingDay?(beforeGoldCut?'09:30-14:55 ':'下交易日 '):'休市参考 ')
+        +'东财限价 · '+gPremStr+' · 距-40%('+gT40.toFixed(3)+') '+(gGap40!=null?fmtPct(gGap40,1):'—');
+      if(gTodayHands===1 && wGldDual<15 && gTier<2) gTodaySub+='（余下留给 ≤'+gT40.toFixed(3)+'）';
+
+      var ammoHeadline=firePct>0
+        ? ('🔥 开火 ¥'+fireAmt)
+        : (ammoCash>=CAP?'✅ 已满额':'留存待命');
+      var ammoSub=firePct>0
+        ? ('触发开火！动用 '+firePct+'% 弹药（约 ¥'+fireAmt+'）'+(nTier>=1?' · 纳指':'')+(gTier>=2?' · 黄金':''))
+        : ('每月留 '+reservePct+'%=¥'+resMo+'，上限 ¥6,000'+(ammoCash>=CAP?'（已满额，100%进双核）':'；满额后100%进双核'));
+
+      vc.className='verdict-card '+vcCls;
+      vc.innerHTML=
+        '<div class="vc-hd">'
+          +'<div class="vc-title">🚦 今日买入裁决卡 <span class="nc-badge '+vBadgeCls+'">'+esc(vBadgeTxt)+'</span></div>'
+          +'<div class="vc-time">'+esc(bjtStr)+'</div>'
+        +'</div>'
+        +'<div class="vc-grid">'
+          +'<div class="vc-item"><div class="vl">021000 纳指今日</div><div class="vv">'+esc(nTodayTxt)+'</div><div class="vs">'+esc(nTodaySub)+'</div></div>'
+          +'<div class="vc-item"><div class="vl">518850 黄金今日</div><div class="vv">'+esc(gTodayTxt)+'</div><div class="vs">'+esc(gTodaySub)+'</div></div>'
+          +'<div class="vc-item"><div class="vl">💣 弹药库动作</div><div class="vv">'+esc(ammoHeadline)+'</div><div class="vs">'+esc(ammoSub)+'</div></div>'
+        +'</div>';
+    }
+
+    // 2) 6 Hard Gates Grid (#gateCheckGrid)
+    if(gg){
+      var g1Cls=creditAlert?'g-stop':(crChg20!=null?'g-ok':'');
+      var g1Val=crChg20!=null?(fmtPct(crChg20,2)+(creditAlert?' 🔴警报':' ✓')):'加载中';
+      var g1Sub='阈值 >-4%'+(crChg60!=null?' · 60日 '+fmtPct(crChg60,2):'');
+
+      var g2Cls=vixInverted?'g-ok':(vixRatio!=null?'g-ok':'');
+      var g2Val=(rad.vix!=null&&rad.vix3m!=null)?(Number(rad.vix).toFixed(1)+'/'+Number(rad.vix3m).toFixed(1)+'='+vixRatio.toFixed(2)):'加载中';
+      var g2Sub=(vixInverted?'🟢恐慌狙击(>1.05)':'✓正常(≤1.05)')+(rad.vxn!=null?' · VXN '+Number(rad.vxn).toFixed(1):'');
+
+      var g3Cls=nqSniper?'g-ok':((nMa!=null&&nMa<-5)?'g-warn':(nMa!=null?'g-ok':''));
+      var g3Val=nMa!=null?('MA200 '+fmtPct(nMa,1)):'加载中';
+      var g3Sub=(nSlope!=null?('200日斜率 '+fmtPct(nSlope,2)):'等待230日K线')+(nqPx!=null?(' · NQ '+nqPx.toFixed(0)+(nqChg!=null?' ('+fmtPct(nqChg,2)+')':'')):'');
+
+      var ban513=(ctx.pNdx&&ctx.pNdx.ban);
+      var g4Cls=(suspended||ban513)?'g-warn':(rad.limit021000?'g-ok':'');
+      var g4Val=rad.limit021000||'状态加载中';
+      var g4Sub='513100溢价 '+(ctx.pNdx?(ctx.pNdx.val>=0?'+':'')+ctx.pNdx.val.toFixed(2)+'%'+(ban513?' 禁买':' ✓'):'—');
+
+      var g5Cls=(y10!=null&&y10>5.5)?'g-stop':((y10!=null&&y10>5.0)?'g-warn':(y10!=null?'g-ok':''));
+      var g5Val=y10!=null?('10Y '+y10.toFixed(2)+'%'):'加载中';
+      var g5Sub=(spread10_2!=null?('10Y-2Y '+fmtPct(spread10_2,2)):'利差加载中')+(rad.us10yDate?' · '+rad.us10yDate.slice(5):'');
+
+      var g6Cls=(usdcny!=null||dxy!=null)?'g-ok':'';
+      var g6Val=usdcny!=null?('CNY '+usdcny.toFixed(4)):(dxy!=null?('DXY '+dxy.toFixed(2)):'加载中');
+      var g6Sub=(dxy!=null?('DXY '+dxy.toFixed(2)+(dxyChg!=null?' ('+fmtPct(dxyChg,2)+')':'')):'')+' · 双核共担美元汇率';
+
+      gg.innerHTML=
+        '<div class="gate-item '+g1Cls+'"><div class="gl"><span>① 信用利差</span><span>HY/IEF</span></div><div class="gv">'+esc(g1Val)+'</div><div class="gs">'+esc(g1Sub)+'</div></div>'
+        +'<div class="gate-item '+g2Cls+'"><div class="gl"><span>② 恐慌期限</span><span>VIX/3M</span></div><div class="gv">'+esc(g2Val)+'</div><div class="gs">'+esc(g2Sub)+'</div></div>'
+        +'<div class="gate-item '+g3Cls+'"><div class="gl"><span>③ 纳指趋势 &amp; NQ</span><span>MA200</span></div><div class="gv">'+esc(g3Val)+'</div><div class="gs">'+esc(g3Sub)+'</div></div>'
+        +'<div class="gate-item '+g4Cls+'"><div class="gl"><span>④ 通道安全</span><span>021000</span></div><div class="gv">'+esc(g4Val)+'</div><div class="gs">'+esc(g4Sub)+'</div></div>'
+        +'<div class="gate-item '+g5Cls+'"><div class="gl"><span>⑤ 利率曲线</span><span>美债</span></div><div class="gv">'+esc(g5Val)+'</div><div class="gs">'+esc(g5Sub)+'</div></div>'
+        +'<div class="gate-item '+g6Cls+'"><div class="gl"><span>⑥ 共同汇率</span><span>USD</span></div><div class="gv">'+esc(g6Val)+'</div><div class="gs">'+esc(g6Sub)+'</div></div>';
+    }
+
+    // 3) Crash-Ammo Sniper Ladder (#sniperLadder)
+    if(sl){
+      var pctFill=Math.min(100, Math.round(ammoCash/CAP*100));
+      var nT1Px=nHi52!=null?nHi52*0.85:null;
+      var nT2Px=nHi52!=null?nHi52*0.80:null;
+      var nT3Px=nHi52!=null?nHi52*0.70:null;
+      function gapTxt(target, cur){ return (target!=null&&cur!=null&&cur>0)?fmtPct((target/cur-1)*100,1):'—'; }
+
+      sl.innerHTML=
+        '<div class="sn-hd"><span>💣 暴跌狙击弹药库</span><span class="mono">¥'+Math.round(ammoCash)+' / 上限 ¥6,000（'+pctFill+'%）</span></div>'
+        +'<div class="sn-sub">月度拆分：'+(100-reservePct)+'% 常规 ¥'+regMo+' + '+reservePct+'% 弹药 ¥'+resMo+(ammoCash>=CAP?'（已满额，停留弹药）':'')+' · 20年回测：15%封顶相对纯定投仅代价 -1.5%，且避免被 021000 限额卡死</div>'
+        +'<div class="prog-bar"><div class="prog-fill'+(ammoCash>=CAP?' full':'')+'" style="width:'+pctFill+'%"></div></div>'
+        +'<div class="ladder-grid">'
+          +'<div class="lad-col">'
+            +'<div class="lad-title"><span>纳指 ^NDX 4档</span><span>现 '+(nPx!=null?nPx.toFixed(0):'—')+' ('+(nDd!=null?fmtPct(nDd,1):'—')+')</span></div>'
+            +'<div class="lad-row'+(nTier===0?' on':'')+'"><span class="lt">常规 (>-15%)</span><span class="lr">1.0x / 2×¥200</span></div>'
+            +'<div class="lad-row'+(nTier===1?' on':'')+'"><span class="lt">T1 ≤-15% '+(nT1Px!=null?nT1Px.toFixed(0):'')+'</span><span class="lr">'+gapTxt(nT1Px,nPx)+' · 3×¥200+25%弹药</span></div>'
+            +'<div class="lad-row'+(nTier===2?' on':'')+'"><span class="lt">T2 ≤-20% '+(nT2Px!=null?nT2Px.toFixed(0):'')+'</span><span class="lr">'+gapTxt(nT2Px,nPx)+' · 4×¥200+40%弹药</span></div>'
+            +'<div class="lad-row'+(nTier===3?' on':'')+'"><span class="lt">T3 ≤-30% '+(nT3Px!=null?nT3Px.toFixed(0):'')+'</span><span class="lr">'+gapTxt(nT3Px,nPx)+' · 5×¥200+70%弹药</span></div>'
+          +'</div>'
+          +'<div class="lad-col">'
+            +'<div class="lad-title"><span>黄金 518850 3档</span><span>现 '+(gPx!=null?gPx.toFixed(3):'—')+' ('+(gDd!=null?fmtPct(gDd,1):'—')+')</span></div>'
+            +'<div class="lad-row'+(gTier===1?' on':'')+'"><span class="lt">T1 深洗 ≤-30% '+gT30.toFixed(3)+'</span><span class="lr">'+gapTxt(gT30,gPx)+' · 1.3x 分批</span></div>'
+            +'<div class="lad-row'+(gTier===2?' on':'')+'"><span class="lt">T2 深坑 ≤-40% '+gT40.toFixed(3)+'</span><span class="lr">'+gapTxt(gT40,gPx)+' · 1.5x+35%弹药</span></div>'
+            +'<div class="lad-row'+(gTier===3?' on':'')+'"><span class="lt">T3 冰点 ≤-50% '+gT50.toFixed(3)+'</span><span class="lr">'+gapTxt(gT50,gPx)+' · 2.0x+60%弹药</span></div>'
+          +'</div>'
+        +'</div>';
+    }
+
+    // 4) Real Holdings Drift & Transition Routing (#holdingsBar)
+    if(hb){
+      var pNdxTot=grandTot>0?(ndxTot/grandTot*100):0;
+      var pHk=grandTot>0?(hkVal/grandTot*100):0;
+      var pGld=grandTot>0?(gldVal/grandTot*100):0;
+      var pCash=grandTot>0?(ammoCash/grandTot*100):0;
+      var inGoldTrans=(wGldDual<15);
+      var srcBadgeCls=hold.isLive?'ok':'warn';
+      hb.innerHTML=
+        '<div class="hold-hd"><span>📊 实盘偏离 & 过渡期路由（双核 纳指 '+wNdxDual.toFixed(1)+'% / 黄金 '+wGldDual.toFixed(1)+'% vs 目标 70/30）</span><span class="nc-badge '+srcBadgeCls+'">'+esc(hold.srcLabel)+'</span></div>'
+        +'<div class="stack-bar">'
+          +'<div class="sb-ndx" style="width:'+pNdxTot.toFixed(1)+'%" title="纳指"></div>'
+          +'<div class="sb-hk" style="width:'+pHk.toFixed(1)+'%" title="旧港互"></div>'
+          +'<div class="sb-gld" style="width:'+pGld.toFixed(1)+'%" title="黄金"></div>'
+          +'<div class="sb-cash" style="width:'+pCash.toFixed(1)+'%" title="弹药现金"></div>'
+        +'</div>'
+        +'<div class="hold-legend">'
+          +'<span>🟦 纳指 <b>¥'+Math.round(ndxTot)+'</b> ('+pNdxTot.toFixed(1)+'%)</span>'
+          +'<span>🟨 旧港互 <b>¥'+Math.round(hkVal)+'</b> ('+pHk.toFixed(1)+'%)</span>'
+          +'<span>🪙 黄金 <b>¥'+Math.round(gldVal)+'</b> ('+pGld.toFixed(1)+'%)</span>'
+          +'<span>🟩 弹药现金 <b>¥'+Math.round(ammoCash)+'</b> ('+pCash.toFixed(1)+'%)</span>'
+        +'</div>'
+        +'<div class="hold-note">'
+          +(inGoldTrans?'<b>当前处于「黄金补缺口过渡期」：</b>新增资金优先补足黄金仓位向 70/30 靠拢。':'双核已进入常态再平衡区间。')
+          +' 清理提醒：017437 分 2 批转入 021000；159792 移出长期定投，择机换入 518850。'
+        +'</div>';
+    }
+
+    // 5) Upgraded Dual-Core 2 Cards (#dualGrid)
+    var nPeStr=ctx.ndxEv?('PE '+ctx.ndxEv.pe.toFixed(1)+' (5Y分位 '+ctx.ndxEv.pep.toFixed(1)+'%)'):'';
+    var nNavStr=rad.nav021000!=null?('净值 '+Number(rad.nav021000).toFixed(4)+(rad.nav021000Date?' ('+rad.nav021000Date.slice(5)+')':'')):'';
+    var nMet=['后端分 '+(nSc!=null?nSc.toFixed(1):'—'), nPeStr, nDd!=null?('距52周高 '+nDd.toFixed(1)+'%'):'', nMa!=null?('MA200 '+fmtPct(nMa,1)):'', nNavStr].filter(Boolean).join(' · ');
+    var nWarn=(ctx.pNdx&&ctx.pNdx.ban)?('<div class="dc-warn">⚠️ 场内513100溢价 +'+(ctx.pNdx.val.toFixed(2))+'% 禁买，请只走南方App 021000 场外零溢价！</div>'):'';
+
+    var gPremMeta=gPrem!=null?((gPrem>=0?'溢价+':'折价')+gPrem.toFixed(2)+'%'):'';
+    var gMet=['现价 '+(gPx!=null?gPx.toFixed(3):'—')+(gChgStr?' ('+gChgStr+')':''), gPremMeta, gDd!=null?('距年内高 '+gDd.toFixed(1)+'%'):'', ctx.goldRatio!=null?('成本锚 '+ctx.goldRatio.toFixed(2)+'x AISC'):'', '后端分 '+(gSc!=null?gSc.toFixed(1):'—')].filter(Boolean).join(' · ');
+
+    grid.innerHTML=
+      '<div class="dual-card">'
+        +'<div class="dc-top"><div class="dc-title">增长主核 70% · 纳指100 (021000)</div><span class="nc-badge '+nCls+'">'+esc(nZone)+'</span></div>'
+        +'<div class="dc-ch">南方基金 App 场外 I 类 · 年费 0.66% · 常规预算 ¥'+Math.round(nRegBase)+'/月</div>'
+        +'<div class="dc-met">'+esc(nMet)+'</div>'
+        +'<div class="dc-amt">本月参考 ¥'+nMo+'（每周约 ¥'+nWk+' · '+esc(nFreq)+'）</div>'
+        +nWarn
+        +'<div class="dc-rule">点位尺子：≤-15% T1(1.25x) · ≤-20%或VIX倒挂 T2(1.5x) · ≤-30% T3(2.0x) · 高位偏热 0.7x。</div>'
+      +'</div>'
+      +'<div class="dual-card">'
+        +'<div class="dc-top"><div class="dc-title">反脆弱 30% · 黄金ETF (518850)</div><span class="nc-badge '+gCls+'">'+esc(gZone)+'</span></div>'
+        +'<div class="dc-ch">东方财富场内 · 年费 0.20% · 常规预算 ¥'+Math.round(gRegBase)+'/月 · 1手≈¥'+(gPx!=null?Math.round(gPx*100):753)+'</div>'
+        +'<div class="dc-met">'+esc(gMet)+'</div>'
+        +'<div class="dc-amt">本月参考 ¥'+gMo+'（约 '+gHands+' 手 ≈ ¥'+gEst+'）</div>'
+        +'<div class="dc-rule">点位尺子：≤'+gT40.toFixed(3)+'(-40%档)或AISC<1.5x → 1.5x+35%弹药；回撤≥30% → 1.3x 分批；AISC>2x 严控节奏。</div>'
+      +'</div>';
+
+    if(foot){
+      var rNote=y10!=null?('美债10Y '+y10.toFixed(2)+'%'+(y10>5.0?'（高利率重定价，看上方信用雷达确认无危机即可照常定投）':'（正常）')+' · '):'';
+      foot.textContent=rNote+'常规预算 ¥'+regMo+'（月预算 ¥'+budget+' - 弹药留存 ¥'+resMo+'）。年度再平衡：每年12月末或偏离目标 ±8% 时卖高买低恢复 70/30。备胎：021000暂停时切 006479/016057；159792 反弹≥0.50分批换518850；生活应急金与弹药库分卡隔离。';
+    }
+  }
+
+  (function initDualControls(){
+    var bEl=$('dualBudget'), rEl=$('dualReservePct'), cEl=$('dualCashInput');
+    if(bEl){
+      try{ var sv=localStorage.getItem('etf_dual_budget'); if(sv&&parseFloat(sv)>=500) bEl.value=sv; }catch(e){}
+      bEl.oninput=function(){
+        try{ localStorage.setItem('etf_dual_budget', bEl.value); }catch(e){}
+        renderDualBarbell();
+      };
+    }
+    if(rEl){
+      try{ var sr=localStorage.getItem('etf_dual_reserve_pct'); if(sr!=null&&sr!==''&&isFinite(parseFloat(sr))) rEl.value=sr; }catch(e){}
+      rEl.oninput=function(){
+        try{ localStorage.setItem('etf_dual_reserve_pct', rEl.value); }catch(e){}
+        renderDualBarbell();
+      };
+    }
+    if(cEl){
+      try{ var sc=localStorage.getItem('etf_dual_cash'); if(sc!=null&&sc!==''&&isFinite(parseFloat(sc))) cEl.value=sc; }catch(e){}
+      cEl.oninput=function(){
+        try{ localStorage.setItem('etf_dual_cash', cEl.value); }catch(e){}
+        renderDualBarbell();
+      };
+    }
+  })();
 
   // Shared theme toggle (synced with dashboard.html & summary.html)
   (function(){
